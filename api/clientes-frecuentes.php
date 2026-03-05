@@ -23,7 +23,7 @@ try {
             break;
 
         case 'guardar-seguimiento':
-            handleGuardarSeguimiento($db, $method);
+            handleGuardarSeguimiento($db, $method, $sesion);
             break;
 
         case 'historial-seguimiento':
@@ -60,11 +60,11 @@ function handleTopClientes($db)
     // Calcular estadísticas COMBINANDO ventas Y servicios
     $sql = "
         SELECT 
-            c.id_cliente,
-            c.nombre,
-            c.apellido_p,
-            c.tel1,
-            c.correo1,
+            c.id            AS id_cliente,
+            c.first_name    AS nombre,
+            c.last_name     AS apellido_p,
+            c.phone         AS tel1,
+            c.email         AS correo1,
             COUNT(DISTINCT transaccion_id) as total_compras,
             COALESCE(SUM(monto), 0) as total_gastado,
             MAX(fecha) as ultima_compra,
@@ -75,36 +75,39 @@ function handleTopClientes($db)
                 WHEN COUNT(DISTINCT transaccion_id) >= 2 THEN 'Recurrente'
                 ELSE 'Normal'
             END as categoria,
-            (SELECT fecha_seguimiento 
-             FROM seguimiento_clientes sc 
-             WHERE sc.id_cliente = c.id_cliente 
-             ORDER BY fecha_seguimiento DESC 
+            (SELECT created_at 
+             FROM customer_follow_ups sc 
+             WHERE sc.customer_id = c.id 
+             ORDER BY created_at DESC 
              LIMIT 1) as ultimo_seguimiento
-        FROM clientes c
+        FROM customers c
         INNER JOIN (
             -- VENTAS
             SELECT 
-                id_cliente,
-                CONCAT('V', id_notaventa) as transaccion_id,
+                customer_id,
+                CONCAT('V', id) as transaccion_id,
                 total as monto,
-                fecha
-            FROM nota_venta
-            WHERE fecha >= DATE_SUB(NOW(), INTERVAL ? DAY)
-            AND estatus = 'Pagada'
+                created_at as fecha
+            FROM sales
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)
+            AND status = 'paid'
+            AND deleted_at IS NULL
             
             UNION ALL
             
             -- SERVICIOS
             SELECT 
-                id_cliente,
-                CONCAT('S', id_servicio) as transaccion_id,
+                customer_id,
+                CONCAT('S', id) as transaccion_id,
                 total as monto,
-                fecha_recepcion as fecha
-            FROM nota_servicio
-            WHERE fecha_recepcion >= DATE_SUB(NOW(), INTERVAL ? DAY)
-            AND estatus_pago = 'Pagada'
-        ) transacciones ON c.id_cliente = transacciones.id_cliente
-        GROUP BY c.id_cliente
+                created_at as fecha
+            FROM service_orders
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)
+            AND payment_status = 'paid'
+            AND deleted_at IS NULL
+        ) transacciones ON c.id = transacciones.customer_id
+        WHERE c.deleted_at IS NULL
+        GROUP BY c.id
         HAVING total_compras >= 2
         ORDER BY total_compras DESC, total_gastado DESC
         LIMIT 20
@@ -146,37 +149,40 @@ function handleClientesInactivos($db)
     // Clientes VIP que no han comprado/usado servicios en 14+ días
     $sql = "
         SELECT 
-            c.id_cliente,
-            c.nombre,
-            c.apellido_p,
-            c.tel1,
-            c.correo1,
+            c.id            AS id_cliente,
+            c.first_name    AS nombre,
+            c.last_name     AS apellido_p,
+            c.phone         AS tel1,
+            c.email         AS correo1,
             COUNT(DISTINCT transaccion_id) as total_compras,
             MAX(fecha) as ultima_compra,
             DATEDIFF(NOW(), MAX(fecha)) as dias_sin_comprar
-        FROM clientes c
+        FROM customers c
         INNER JOIN (
             -- VENTAS
             SELECT 
-                id_cliente,
-                CONCAT('V', id_notaventa) as transaccion_id,
-                fecha
-            FROM nota_venta
-            WHERE fecha >= DATE_SUB(NOW(), INTERVAL 60 DAY)
-            AND estatus = 'Pagada'
+                customer_id,
+                CONCAT('V', id) as transaccion_id,
+                created_at as fecha
+            FROM sales
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL 60 DAY)
+            AND status = 'paid'
+            AND deleted_at IS NULL
             
             UNION ALL
             
             -- SERVICIOS
             SELECT 
-                id_cliente,
-                CONCAT('S', id_servicio) as transaccion_id,
-                fecha_recepcion as fecha
-            FROM nota_servicio
-            WHERE fecha_recepcion >= DATE_SUB(NOW(), INTERVAL 60 DAY)
-            AND estatus_pago = 'Pagada'
-        ) transacciones ON c.id_cliente = transacciones.id_cliente
-        GROUP BY c.id_cliente
+                customer_id,
+                CONCAT('S', id) as transaccion_id,
+                created_at as fecha
+            FROM service_orders
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL 60 DAY)
+            AND payment_status = 'paid'
+            AND deleted_at IS NULL
+        ) transacciones ON c.id = transacciones.customer_id
+        WHERE c.deleted_at IS NULL
+        GROUP BY c.id
         HAVING total_compras >= 5
         AND dias_sin_comprar >= 14
         ORDER BY dias_sin_comprar DESC
@@ -192,25 +198,35 @@ function handleClientesInactivos($db)
 // ==========================================
 // GUARDAR SEGUIMIENTO
 // ==========================================
-function handleGuardarSeguimiento($db, $method)
+function handleGuardarSeguimiento($db, $method, $sesion)
 {
     if ($method !== 'POST') {
         jsonResponse(['success' => false, 'message' => 'Método no permitido'], 405);
     }
 
     $data = getJsonInput();
-    $usuario = $_SESSION['usuario'] ?? 'Sistema';
+    $performedBy = $sesion['username'] ?? 'Sistema';
+
+    // Normalize channel value to v2.0 ENUM (whatsapp|phone|email|in_person)
+    $channelMap = [
+        'whatsapp' => 'whatsapp', 'WhatsApp' => 'whatsapp',
+        'phone'    => 'phone',    'Llamada'  => 'phone',
+        'email'    => 'email',    'Email'    => 'email', 'Correo' => 'email',
+        'in_person'=> 'in_person','Visita'   => 'in_person',
+    ];
+    $rawChannel = $data['channel'] ?? $data['tipo'] ?? 'WhatsApp';
+    $channel    = $channelMap[$rawChannel] ?? 'whatsapp';
 
     $stmt = $db->prepare("
-        INSERT INTO seguimiento_clientes (id_cliente, tipo_seguimiento, notas, realizado_por)
+        INSERT INTO customer_follow_ups (customer_id, channel, notes, performed_by)
         VALUES (?, ?, ?, ?)
     ");
 
     $stmt->execute([
         $data['id_cliente'],
-        $data['tipo'] ?? 'WhatsApp',
+        $channel,
         $data['notas'] ?? '',
-        $usuario
+        $performedBy
     ]);
 
     jsonResponse(['success' => true, 'id' => $db->lastInsertId()]);
@@ -228,9 +244,11 @@ function handleHistorialSeguimiento($db)
     }
 
     $stmt = $db->prepare("
-        SELECT * FROM seguimiento_clientes
-        WHERE id_cliente = ?
-        ORDER BY fecha_seguimiento DESC
+        SELECT id, customer_id AS id_cliente, channel AS tipo_seguimiento,
+               notes AS notas, performed_by AS realizado_por, created_at AS fecha_seguimiento
+        FROM customer_follow_ups
+        WHERE customer_id = ?
+        ORDER BY created_at DESC
         LIMIT 10
     ");
     $stmt->execute([$idCliente]);
@@ -247,43 +265,46 @@ function handleGenerarNotificacion($db)
     // Obtener clientes inactivos (tanto en ventas como servicios)
     $stmt = $db->query("
         SELECT 
-            c.id_cliente,
-            c.nombre,
-            c.apellido_p,
-            c.tel1,
+            c.id            AS id_cliente,
+            c.first_name    AS nombre,
+            c.last_name     AS apellido_p,
+            c.phone         AS tel1,
             COUNT(DISTINCT transaccion_id) as total_compras,
             DATEDIFF(NOW(), MAX(fecha)) as dias_sin_comprar
-        FROM clientes c
+        FROM customers c
         INNER JOIN (
             -- VENTAS
             SELECT 
-                id_cliente,
-                CONCAT('V', id_notaventa) as transaccion_id,
-                fecha
-            FROM nota_venta
-            WHERE fecha >= DATE_SUB(NOW(), INTERVAL 60 DAY)
-            AND estatus = 'Pagada'
+                customer_id,
+                CONCAT('V', id) as transaccion_id,
+                created_at as fecha
+            FROM sales
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL 60 DAY)
+            AND status = 'paid'
+            AND deleted_at IS NULL
             
             UNION ALL
             
             -- SERVICIOS
             SELECT 
-                id_cliente,
-                CONCAT('S', id_servicio) as transaccion_id,
-                fecha_recepcion as fecha
-            FROM nota_servicio
-            WHERE fecha_recepcion >= DATE_SUB(NOW(), INTERVAL 60 DAY)
-            AND estatus_pago = 'Pagada'
-        ) transacciones ON c.id_cliente = transacciones.id_cliente
-        GROUP BY c.id_cliente
+                customer_id,
+                CONCAT('S', id) as transaccion_id,
+                created_at as fecha
+            FROM service_orders
+            WHERE created_at >= DATE_SUB(NOW(), INTERVAL 60 DAY)
+            AND payment_status = 'paid'
+            AND deleted_at IS NULL
+        ) transacciones ON c.id = transacciones.customer_id
+        WHERE c.deleted_at IS NULL
+        GROUP BY c.id
         HAVING total_compras >= 5 AND dias_sin_comprar >= 14
     ");
     $inactivos = $stmt->fetchAll();
 
     if (count($inactivos) > 0) {
         $stmt = $db->prepare("
-            INSERT INTO notificaciones_clientes (tipo, datos)
-            VALUES ('clientes_inactivos', ?)
+            INSERT INTO customer_notifications (type, payload)
+            VALUES ('inactive_customers', ?)
         ");
         $stmt->execute([json_encode($inactivos)]);
 
@@ -299,9 +320,11 @@ function handleGenerarNotificacion($db)
 function handleNotificaciones($db)
 {
     $stmt = $db->query("
-        SELECT * FROM notificaciones_clientes
-        WHERE visto = 0
-        ORDER BY fecha_generacion DESC
+        SELECT id, type AS tipo, payload AS datos, is_read AS visto,
+               created_at AS fecha_generacion, read_at AS fecha_vista
+        FROM customer_notifications
+        WHERE is_read = 0
+        ORDER BY created_at DESC
         LIMIT 10
     ");
     $notificaciones = $stmt->fetchAll();
@@ -325,9 +348,9 @@ function handleMarcarVisto($db, $method)
     $id = getParam('id');
 
     $stmt = $db->prepare("
-        UPDATE notificaciones_clientes
-        SET visto = 1, fecha_vista = NOW()
-        WHERE id_notificacion = ?
+        UPDATE customer_notifications
+        SET is_read = 1, read_at = NOW()
+        WHERE id = ?
     ");
     $stmt->execute([$id]);
 
