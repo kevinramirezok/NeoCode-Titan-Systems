@@ -1,0 +1,787 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Panel Principal - Neocode Solutions</title>
+  <meta content="Sistema de Gestión Empresarial" name="description">
+  <meta content="neocode, erp, gestión" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/NC.jpeg" rel="icon">
+  <link href="assets/img/NC.jpeg" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    .weather-widget {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .weather-icon {
+      font-size: 3rem;
+    }
+
+    .datetime-widget {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .clock-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+    }
+
+    .news-card {
+      border-left: 4px solid #4154f1;
+      transition: all 0.3s ease;
+    }
+
+    .news-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .quick-action-btn {
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+
+    .quick-action-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .quick-action-btn i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/NC.jpeg" alt="" style="max-height: 36px; border-radius: 8px;">
+        <span class="d-none d-lg-block">Neocode Solutions</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+
+    <!-- Widget de Fecha/Hora en Header -->
+    <div class="d-none d-md-flex align-items-center ms-4 text-dark">
+      <i class="bi bi-calendar3 me-2"></i>
+      <span id="headerDate" class="me-3">-</span>
+      <i class="bi bi-clock me-2"></i>
+      <span id="headerTime" class="fw-bold">--:--:--</span>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <!-- Indicador de Sucursal para CEO -->
+        <li class="nav-item me-3 d-none d-lg-block" id="sucursalIndicator" style="display: none !important;">
+          <a href="#"
+            class="d-flex align-items-center bg-primary text-white rounded-pill px-3 py-1 text-decoration-none"
+            data-bs-toggle="modal" data-bs-target="#modalCambiarSucursal">
+            <i class="bi bi-building me-2"></i>
+            <span id="sucursalNombre">Matriz</span>
+            <i class="bi bi-chevron-down ms-2" style="font-size: 0.7rem;"></i>
+          </a>
+        </li>
+
+        <!-- Widget Clima Mini en Header -->
+        <li class="nav-item me-3 d-none d-lg-block">
+          <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1">
+            <i class="bi bi-cloud-sun text-warning me-2" id="headerWeatherIcon"></i>
+            <span id="headerTemp">--°C</span>
+            <span class="text-muted ms-2 small" id="headerCity">Cargando...</span>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" id="headerProfileImg">
+            <span class="d-none d-md-block dropdown-toggle ps-2" id="headerUserName">Usuario</span>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6 id="headerUserFullName">Usuario</h6>
+              <span id="headerUserRole">Rol</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>Mi cuenta</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#" onclick="cerrarSesion()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Cerrar sesión</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+    </nav>
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>Panel Principal</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="clientes.html">
+          <i class="bi bi-people-fill"></i>
+          <span>Clientes</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="proveedores.html">
+          <i class="bi bi-truck"></i>
+          <span>Proveedores</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="inventario.html">
+          <i class="bi bi-box-seam"></i>
+          <span>Inventario</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-venta.html">
+          <i class="bi bi-receipt"></i>
+          <span>Nota de Venta</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-servicio.html">
+          <i class="bi bi-tools"></i>
+          <span>Nota de Servicio</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="cotizaciones.html">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+          <span>Cotizaciones</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="caja.html">
+          <i class="bi bi-cash-coin"></i>
+          <span>Caja</span>
+        </a>
+      </li>
+
+      <li class="nav-heading" id="navAdminHeading">Administración</li>
+
+      <li class="nav-item" id="navReportes">
+        <a class="nav-link collapsed" href="reportes.html">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Reportes Financieros</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSucursales">
+        <a class="nav-link collapsed" href="sucursales.html">
+          <i class="bi bi-building"></i>
+          <span>Sucursales</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navReporteConsolidado">
+        <a class="nav-link collapsed" href="reporte-consolidado.html">
+          <i class="bi bi-bar-chart-line"></i>
+          <span>Reporte Consolidado</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navUsuarios">
+        <a class="nav-link collapsed" href="usuarios.html">
+          <i class="bi bi-person-badge"></i>
+          <span>Usuarios</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navConfiguracion">
+        <a class="nav-link collapsed" href="configuracion.html">
+          <i class="bi bi-gear"></i>
+          <span>Configuración</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSesiones">
+        <a class="nav-link collapsed" href="sesiones.html">
+          <i class="bi bi-people"></i>
+          <span>Sesiones Activas</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+
+    <!-- Banner de Bienvenida Moderno -->
+    <div class="welcome-banner"
+      style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%); border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; color: white; position: relative; overflow: hidden;">
+      <div
+        style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;">
+      </div>
+      <div
+        style="position: absolute; bottom: -30px; left: 30%; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;">
+      </div>
+      <div class="row align-items-center position-relative">
+        <div class="col-md-8">
+          <h2 class="mb-2 fw-bold" style="font-size: 1.75rem;">¡Bienvenido, <span id="welcomeName">Usuario</span>! 👋
+          </h2>
+          <p class="mb-0 opacity-75" style="font-size: 1rem;">Panel de control de tu negocio. Aquí tienes un resumen de
+            tu actividad.</p>
+        </div>
+        <div class="col-md-4 text-end d-none d-md-block">
+          <div class="clock-display" id="bigClock"
+            style="font-size: 2.5rem; font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">00:00:00</div>
+          <div id="bigDate" style="font-size: 1rem; opacity: 0.9;">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CEO Branch Filter (solo visible para rol CEO) -->
+    <div id="ceoBranchFilter" class="d-none mb-3">
+      <div class="card border-0 shadow-sm" style="border-left:4px solid #7c3aed !important;">
+        <div class="card-body py-2">
+          <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-building text-muted"></i>
+            <span class="text-muted small fw-semibold">Filtrar por sucursal:</span>
+            <select id="selectSucursal" class="form-select form-select-sm" style="max-width:280px;">
+              <option value="">— Todas las sucursales —</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section dashboard">
+      <div class="row">
+
+        <!-- Left side columns -->
+        <div class="col-lg-8">
+
+          <!-- Stats Row -->
+          <div class="row">
+
+            <!-- Ventas del Día -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card sales-card stat-card" onclick="location.href='nota-venta.html'">
+                <div class="card-body">
+                  <h5 class="card-title">Ventas <span>| Hoy</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-cart"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statVentasHoy">$0</h6>
+                      <span class="text-muted small pt-2 ps-1" id="statNotasHoy">0 notas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Clientes -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card revenue-card stat-card" onclick="location.href='clientes.html'">
+                <div class="card-body">
+                  <h5 class="card-title">Clientes <span>| Total</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-people"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statClientes">0</h6>
+                      <span class="text-muted small pt-2 ps-1">registrados</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Productos -->
+            <div class="col-xxl-4 col-xl-12">
+              <div class="card info-card customers-card stat-card" onclick="location.href='inventario.html'">
+                <div class="card-body">
+                  <h5 class="card-title">Productos <span>| Inventario</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statProductos">0</h6>
+                      <span class="text-muted small pt-2 ps-1" id="statStockBajo">0 bajo stock</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- End Stats Row -->
+
+          <!-- Second Stats Row -->
+          <div class="row">
+            <!-- Proveedores -->
+            <div class="col-md-6">
+              <div class="card info-card stat-card" onclick="location.href='proveedores.html'"
+                style="border-left: 4px solid #ff771d;">
+                <div class="card-body">
+                  <h5 class="card-title">Proveedores <span>| Activos</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                      style="background: #ffecdf; color: #ff771d;">
+                      <i class="bi bi-truck"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statProveedores">0</h6>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Caja -->
+            <div class="col-md-6">
+              <div class="card info-card stat-card" onclick="location.href='caja.html'"
+                style="border-left: 4px solid #2eca6a;">
+                <div class="card-body">
+                  <h5 class="card-title">Caja <span>| Hoy</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                      style="background: #e0f8e9; color: #2eca6a;">
+                      <i class="bi bi-cash-coin"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statCaja">$0</h6>
+                      <span class="text-muted small" id="statSalidas">$0 salidas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen de Pagos -->
+          <div class="row">
+            <!-- Total Efectivo -->
+            <div class="col-md-6">
+              <div class="card info-card stat-card summary-card-efectivo" style="border-left: 4px solid #10b981;">
+                <div class="card-body">
+                  <h5 class="card-title">💵 Efectivo <span>| Total Neto</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                      style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #059669;">
+                      <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statEfectivo" class="text-success" style="font-size: 1.5rem; font-weight: 700;">$0</h6>
+                      <span class="text-muted small" id="statNotasEfectivo">0 pagos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Transferencias/Tarjetas -->
+            <div class="col-md-6">
+              <div class="card info-card stat-card summary-card-transferencias" style="border-left: 4px solid #2563eb;">
+                <div class="card-body">
+                  <h5 class="card-title">🏦 Transferencias <span>| Total Neto</span></h5>
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                      style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); color: #1d4ed8;">
+                      <i class="bi bi-bank"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6 id="statTransferencias" class="text-primary" style="font-size: 1.5rem; font-weight: 700;">$0
+                      </h6>
+                      <span class="text-muted small" id="statNotasTransferencias">0 pagos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Cards: Ingresos Brutos / Margen Neto / Equipos Taller -->
+          <div class="row mb-3">
+
+            <!-- Ingresos Brutos -->
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="card h-100 border-0 shadow-sm" style="border-left:4px solid #2563eb !important;">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="small text-muted mb-1">Ingresos Brutos <span class="opacity-75">(mes actual)</span></div>
+                      <h4 class="fw-bold mb-1" id="kpiIngresoBruto">$0.00</h4>
+                      <div id="kpiIngresoBrutoCrecimiento"></div>
+                    </div>
+                    <div class="rounded-circle d-flex align-items-center justify-content-center"
+                         style="width:46px;height:46px;background:#dbeafe;color:#2563eb;flex-shrink:0;">
+                      <i class="bi bi-graph-up-arrow fs-5"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Margen Neto -->
+            <div class="col-md-4 mb-3 mb-md-0">
+              <div class="card h-100 border-0 shadow-sm" style="border-left:4px solid #10b981 !important;">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="small text-muted mb-1">Margen Neto <span class="opacity-75">(mes actual)</span></div>
+                      <h4 class="fw-bold mb-1" id="kpiMargenNeto">$0.00</h4>
+                      <div id="kpiMargenNetoCrecimiento"></div>
+                    </div>
+                    <div class="rounded-circle d-flex align-items-center justify-content-center"
+                         style="width:46px;height:46px;background:#d1fae5;color:#10b981;flex-shrink:0;">
+                      <i class="bi bi-currency-dollar fs-5"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equipos en Taller -->
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm" style="border-left:4px solid #f59e0b !important;">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="small text-muted mb-1">Equipos en Taller <span class="opacity-75">(activos)</span></div>
+                      <h4 class="fw-bold mb-1" id="kpiTaller">—</h4>
+                      <div id="kpiTallerCrecimiento"></div>
+                    </div>
+                    <div class="rounded-circle d-flex align-items-center justify-content-center"
+                         style="width:46px;height:46px;background:#fef3c7;color:#d97706;flex-shrink:0;">
+                      <i class="bi bi-tools fs-5"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- End KPI Row -->
+
+          <!-- Acciones Rápidas -->
+          <div class="card" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-lightning-charge-fill me-2" style="color: #f59e0b;"></i>Acciones
+                Rápidas</h5>
+              <div class="row g-3">
+                <div class="col-md-3 col-6">
+                  <a href="nota-venta.html"
+                    class="quick-action-btn d-flex flex-column align-items-center justify-content-center p-3 rounded-3 text-decoration-none"
+                    style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); color: white; min-height: 100px; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);">
+                    <i class="bi bi-plus-circle-fill" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <span class="fw-semibold">Nueva Venta</span>
+                  </a>
+                </div>
+                <div class="col-md-3 col-6">
+                  <a href="clientes.html"
+                    class="quick-action-btn d-flex flex-column align-items-center justify-content-center p-3 rounded-3 text-decoration-none"
+                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; min-height: 100px; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);">
+                    <i class="bi bi-person-plus-fill" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <span class="fw-semibold">Nuevo Cliente</span>
+                  </a>
+                </div>
+                <div class="col-md-3 col-6">
+                  <a href="inventario.html"
+                    class="quick-action-btn d-flex flex-column align-items-center justify-content-center p-3 rounded-3 text-decoration-none"
+                    style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; min-height: 100px; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);">
+                    <i class="bi bi-box-seam-fill" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <span class="fw-semibold">Agregar Producto</span>
+                  </a>
+                </div>
+                <div class="col-md-3 col-6">
+                  <a href="caja.html"
+                    class="quick-action-btn d-flex flex-column align-items-center justify-content-center p-3 rounded-3 text-decoration-none"
+                    style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; min-height: 100px; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);">
+                    <i class="bi bi-cash-coin" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <span class="fw-semibold">Ir a Caja</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Últimas Ventas -->
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-receipt me-2"></i>Últimas Ventas</h5>
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Cliente</th>
+                      <th>Total</th>
+                      <th>Estado</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaUltimasVentas">
+                    <tr>
+                      <td colspan="5" class="text-center text-muted">Cargando...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico: Tendencia de Profit (últimos 6 meses) -->
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-bar-chart-line me-2 text-primary"></i>Tendencia de Profit — últimos 6 meses</h5>
+              <div style="position:relative;height:220px;">
+                <canvas id="chartProfit"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico: Distribución de Taller -->
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-tools me-2 text-warning"></i>Distribución del Taller por Estado</h5>
+              <div style="position:relative;height:180px;">
+                <canvas id="chartTaller"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- End Left side columns -->
+
+        <!-- Right side columns -->
+        <div class="col-lg-4">
+
+          <!-- Widget Clima -->
+          <div class="card weather-widget mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="mb-0 opacity-75">El clima hoy</h6>
+                  <h3 class="mb-0" id="weatherCity">Cargando...</h3>
+                </div>
+                <i class="bi bi-cloud-sun weather-icon" id="weatherIcon"></i>
+              </div>
+              <div class="mt-3">
+                <h1 class="mb-0" id="weatherTemp">--°C</h1>
+                <p class="mb-0" id="weatherDesc">-</p>
+              </div>
+              <div class="row mt-3 text-center">
+                <div class="col-4">
+                  <i class="bi bi-droplet"></i>
+                  <div id="weatherHumidity">--%</div>
+                  <small class="opacity-75">Humedad</small>
+                </div>
+                <div class="col-4">
+                  <i class="bi bi-wind"></i>
+                  <div id="weatherWind">-- km/h</div>
+                  <small class="opacity-75">Viento</small>
+                </div>
+                <div class="col-4">
+                  <i class="bi bi-thermometer-half"></i>
+                  <div id="weatherFeels">--°C</div>
+                  <small class="opacity-75">Sensación</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alertas de Stock Bajo -->
+          <div class="card mb-3" style="border-left:4px solid #ef4444;">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>Alertas de Stock</h5>
+              <div id="listaStockAlertas">
+                <div class="text-center text-muted py-2">
+                  <div class="spinner-border spinner-border-sm" role="status"></div>
+                  <div>Verificando stock...</div>
+                </div>
+              </div>
+              <a href="inventario.html" class="btn btn-sm btn-outline-danger mt-2 w-100">
+                <i class="bi bi-box-seam me-1"></i>Ir a Inventario
+              </a>
+            </div>
+          </div>
+
+          <!-- Widget Clientes VIP -->
+          <div class="card mb-3" style="border-left: 4px solid #f59e0b;">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0"><i class="bi bi-star-fill me-2" style="color: #f59e0b;"></i>Clientes
+                  Frecuentes</h5>
+                <button class="btn btn-sm btn-outline-primary" onclick="location.href='clientes.html'">
+                  <i class="bi bi-eye"></i> Ver todos
+                </button>
+              </div>
+              <div id="clientesVIPContainer">
+                <div class="text-center text-muted py-3">
+                  <div class="spinner-border spinner-border-sm" role="status"></div>
+                  <div>Cargando clientes...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget Fecha/Hora -->
+          <div class="card datetime-widget mb-3">
+            <div class="card-body text-center">
+              <div class="clock-display" id="clockWidget">00:00:00</div>
+              <div class="mt-2" id="dateWidget">-</div>
+              <div class="mt-2 opacity-75" id="dayWidget">-</div>
+            </div>
+          </div>
+
+          <!-- Noticias de Tecnología -->
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-newspaper me-2"></i>Noticias de Tecnología</h5>
+              <div id="newsContainer">
+                <div class="text-center text-muted py-4">
+                  <div class="spinner-border spinner-border-sm" role="status"></div>
+                  <div>Cargando noticias...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actividad Reciente -->
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-activity me-2"></i>Actividad Reciente</h5>
+              <div class="activity" id="activityContainer">
+                <div class="text-center text-muted py-3">Sin actividad reciente</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- End Right side columns -->
+
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- Modal Cambiar Sucursal -->
+  <div class="modal fade" id="modalCambiarSucursal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"><i class="bi bi-building me-2"></i>Cambiar Sucursal</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-3">Seleccione la sucursal en la que desea trabajar:</p>
+          <div id="listaSucursales" class="d-grid gap-2">
+            <!-- Se llena dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; 2026 <strong><span>Neocode Innovations</span></strong>. Todos los derechos reservados.
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+
+
+</body>
+
+</html>

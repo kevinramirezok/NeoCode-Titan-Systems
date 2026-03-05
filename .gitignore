@@ -1,0 +1,22 @@
+# Environment & credentials
+.env
+*.log
+/api/logs/
+
+# Sensitive plain-text files
+CLAVES_ACTIVACION_NEOCODE.txt
+
+# Completed one-shot maintenance scripts
+_fix_html.ps1
+_purge2.ps1
+_rm_modal.ps1
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

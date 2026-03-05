@@ -1,0 +1,921 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Caja - Sistema Neocode</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/NC.jpeg" rel="icon">
+  <link href="assets/img/NC.jpeg" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.bubble.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/style.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/NC.jpeg" alt="" style="max-height: 36px; border-radius: 8px;">
+        <span class="d-none d-lg-block">Neocode Solutions</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+
+    <!-- Widget de Fecha/Hora en Header -->
+    <div class="d-none d-md-flex align-items-center ms-4 text-dark">
+      <i class="bi bi-calendar3 me-2"></i>
+      <span id="headerDate" class="me-3">-</span>
+      <i class="bi bi-clock me-2"></i>
+      <span id="headerTime" class="fw-bold">--:--:--</span>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <!-- Indicador de Sucursal para CEO -->
+        <li class="nav-item me-3 d-none d-lg-block" id="sucursalIndicator" style="display: none !important;">
+          <a href="#"
+            class="d-flex align-items-center bg-primary text-white rounded-pill px-3 py-1 text-decoration-none"
+            data-bs-toggle="modal" data-bs-target="#modalCambiarSucursal">
+            <i class="bi bi-building me-2"></i>
+            <span id="sucursalNombre">Matriz</span>
+            <i class="bi bi-chevron-down ms-2" style="font-size: 0.7rem;"></i>
+          </a>
+        </li>
+
+        <!-- Widget Clima Mini en Header -->
+        <li class="nav-item me-3 d-none d-lg-block">
+          <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1">
+            <i class="bi bi-cloud-sun text-warning me-2" id="headerWeatherIcon"></i>
+            <span id="headerTemp">--°C</span>
+            <span class="text-muted ms-2 small" id="headerCity">Cargando...</span>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" id="headerProfileImg">
+            <span class="d-none d-md-block dropdown-toggle ps-2" id="headerUserName">Usuario</span>
+          </a><!-- End Profile Image Icon -->
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6 id="headerUserFullName">Usuario</h6>
+              <span id="headerUserRole">Rol</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>Mi Perfil</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#" onclick="cerrarSesion()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Cerrar Sesión</span>
+              </a>
+            </li>
+          </ul><!-- End Profile Dropdown Items -->
+        </li><!-- End Profile Nav -->
+
+      </ul>
+    </nav><!-- End Icons Navigation -->
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>Panel Principal</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="clientes.html">
+          <i class="bi bi-people-fill"></i>
+          <span>Clientes</span>
+        </a>
+      </li><!-- End Clientes Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="proveedores.html">
+          <i class="bi bi-truck"></i>
+          <span>Proveedores</span>
+        </a>
+      </li><!-- End Proveedores Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="inventario.html">
+          <i class="bi bi-box-seam"></i>
+          <span>Inventario</span>
+        </a>
+      </li><!-- End Inventario Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-venta.html">
+          <i class="bi bi-receipt"></i>
+          <span>Nota de Venta</span>
+        </a>
+      </li><!-- End Nota de Venta Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-servicio.html">
+          <i class="bi bi-tools"></i>
+          <span>Nota de Servicio</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="cotizaciones.html">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+          <span>Cotizaciones</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="caja.html">
+          <i class="bi bi-cash-coin"></i>
+          <span>Caja</span>
+        </a>
+      </li><!-- End Caja Nav -->
+
+      <li class="nav-heading" id="navAdminHeading">Administración</li>
+
+      <li class="nav-item" id="navReportes">
+        <a class="nav-link collapsed" href="reportes.html">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Reportes Financieros</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSucursales">
+        <a class="nav-link collapsed" href="sucursales.html">
+          <i class="bi bi-building"></i>
+          <span>Sucursales</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navReporteConsolidado">
+        <a class="nav-link collapsed" href="reporte-consolidado.html">
+          <i class="bi bi-bar-chart-line"></i>
+          <span>Reporte Consolidado</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navUsuarios">
+        <a class="nav-link collapsed" href="usuarios.html">
+          <i class="bi bi-person-badge"></i>
+          <span>Usuarios</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navConfiguracion">
+        <a class="nav-link collapsed" href="configuracion.html">
+          <i class="bi bi-gear"></i>
+          <span>Configuración</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSesiones">
+        <a class="nav-link collapsed" href="sesiones.html">
+          <i class="bi bi-people"></i>
+          <span>Sesiones Activas</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1><i class="bi bi-cash-coin me-2"></i>Caja</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item active">Caja</li>
+        </ol>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <section class="section">
+
+      <!-- Banner Turno -->
+      <div id="bannerTurno" class="alert alert-warning d-flex align-items-center gap-3 mb-3 py-2">
+        <i class="bi bi-clock-history fs-4"></i>
+        <div class="flex-grow-1">Verificando estado del turno...</div>
+      </div>
+
+      <!-- Acciones de Turno -->
+      <div class="d-flex gap-2 mb-3">
+        <button class="btn btn-success" id="btnAbrirTurno" onclick="Caja.abrirModalAbrirTurno()">
+          <i class="bi bi-lock-fill me-1"></i>Abrir Turno
+        </button>
+        <button class="btn btn-danger d-none" id="btnCerrarTurno" onclick="Caja.abrirModalCerrarTurno()">
+          <i class="bi bi-x-circle me-1"></i>Cerrar Turno
+        </button>
+        <button class="btn btn-outline-secondary ms-auto" onclick="Caja.abrirModalSalida()">
+          <i class="bi bi-box-arrow-up-right me-1"></i>Nueva Salida
+        </button>
+        <button class="btn btn-outline-secondary" onclick="Caja.filtrarPorFecha()">
+          <i class="bi bi-funnel me-1"></i>Filtrar
+        </button>
+        <input type="date" class="form-control" style="width:160px" id="fechaDesde" placeholder="Desde">
+        <input type="date" class="form-control" style="width:160px" id="fechaHasta">
+        <button class="btn btn-outline-secondary" id="btnFiltrarFecha" onclick="Caja.filtrarPorFecha()"><i
+            class="bi bi-search"></i></button>
+        <button class="btn btn-outline-secondary" id="btnLimpiarFecha" onclick="Caja.limpiarFiltros()"><i
+            class="bi bi-x-lg"></i></button>
+      </div>
+
+      <!-- Resumen de Caja -->
+      <div class="row mb-4">
+
+        <div class="col-md-3">
+          <div class="card info-card sales-card">
+            <div class="card-body">
+              <h5 class="card-title">Pendientes <span>| Hoy</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: #fff3cd;">
+                  <i class="bi bi-clock-history" style="color: #ffc107;"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalPendientes">$0.00</h6>
+                  <span class="text-warning small pt-1 fw-bold" id="contPendientes">0</span>
+                  <span class="text-muted small pt-2 ps-1">notas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card info-card revenue-card">
+            <div class="card-body">
+              <h5 class="card-title">Cobradas <span>| Hoy</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: #d1e7dd;">
+                  <i class="bi bi-cash-stack" style="color: #198754;"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalPagadas">$0.00</h6>
+                  <span class="text-success small pt-1 fw-bold" id="contPagadas">0</span>
+                  <span class="text-muted small pt-2 ps-1">notas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card info-card customers-card">
+            <div class="card-body">
+              <h5 class="card-title">Canceladas <span>| Hoy</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: #f8d7da;">
+                  <i class="bi bi-x-circle" style="color: #dc3545;"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalCanceladas">$0.00</h6>
+                  <span class="text-danger small pt-1 fw-bold" id="contCanceladas">0</span>
+                  <span class="text-muted small pt-2 ps-1">notas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card info-card" style="border-left: 4px solid #6c757d;">
+            <div class="card-body">
+              <h5 class="card-title">Salidas <span>| Gastos</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: #e2e3e5;">
+                  <i class="bi bi-box-arrow-up-right" style="color: #6c757d;"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalSalidas">$0.00</h6>
+                  <span class="text-secondary small pt-1 fw-bold" id="contSalidas">0</span>
+                  <span class="text-muted small pt-2 ps-1">salidas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen por Método de Pago -->
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card info-card summary-card-efectivo" style="border-left: 4px solid #10b981;">
+            <div class="card-body">
+              <h5 class="card-title">💵 Efectivo <span>| Neto</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #059669;">
+                  <i class="bi bi-cash-stack"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalEfectivo" class="text-success" style="font-size: 1.75rem; font-weight: 700;">$0.00</h6>
+                  <span class="text-muted small"><span id="ingresosEfectivo">$0 ingresos</span> - <span
+                      id="salidasEfectivoCaja">$0 salidas</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card info-card summary-card-transferencias" style="border-left: 4px solid #2563eb;">
+            <div class="card-body">
+              <h5 class="card-title">🏦 Transferencias/Tarjetas <span>| Neto</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); color: #1d4ed8;">
+                  <i class="bi bi-bank"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalTransferencias" class="text-primary" style="font-size: 1.75rem; font-weight: 700;">$0.00
+                  </h6>
+                  <span class="text-muted small"><span id="ingresosTransferencias">$0 ingresos</span> - <span
+                      id="salidasTransferenciasCaja">$0 salidas</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card info-card summary-card-total" style="border-left: 4px solid #f59e0b;">
+            <div class="card-body">
+              <h5 class="card-title">💰 Total en Caja <span>| General</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"
+                  style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #b45309;">
+                  <i class="bi bi-safe"></i>
+                </div>
+                <div class="ps-3">
+                  <h6 id="totalCajaGeneral" style="font-size: 1.75rem; font-weight: 700; color: #b45309;">$0.00</h6>
+                  <span class="text-muted small">Efectivo + Transferencias</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs de Notas -->
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Gestión de Notas y Salidas</h5>
+
+          <!-- Filtros de Fecha -->
+          <div class="row g-3 mb-4 p-3 bg-light rounded">
+            <div class="col-md-3">
+              <label for="fechaDesde" class="form-label"><i class="bi bi-calendar-event me-1"></i>Desde</label>
+              <input type="date" class="form-control" id="fechaDesde">
+            </div>
+            <div class="col-md-3">
+              <label for="fechaHasta" class="form-label"><i class="bi bi-calendar-event me-1"></i>Hasta</label>
+              <input type="date" class="form-control" id="fechaHasta">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button type="button" class="btn btn-primary w-100" onclick="filtrarPorFecha()">
+                <i class="bi bi-search me-1"></i> Filtrar
+              </button>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button type="button" class="btn btn-outline-secondary w-100" onclick="limpiarFiltros()">
+                <i class="bi bi-x-lg me-1"></i> Limpiar
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <ul class="nav nav-tabs" id="cajaTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="pendientes-tab" data-bs-toggle="tab" data-bs-target="#pendientes"
+                type="button" role="tab">
+                <i class="bi bi-clock-history me-1"></i> Pendientes <span class="badge bg-warning text-dark"
+                  id="badgePendientes">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="pagadas-tab" data-bs-toggle="tab" data-bs-target="#pagadas" type="button"
+                role="tab">
+                <i class="bi bi-check-circle me-1"></i> Pagadas <span class="badge bg-success"
+                  id="badgePagadas">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="canceladas-tab" data-bs-toggle="tab" data-bs-target="#canceladas"
+                type="button" role="tab">
+                <i class="bi bi-x-circle me-1"></i> Canceladas <span class="badge bg-danger"
+                  id="badgeCanceladas">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="salidas-tab" data-bs-toggle="tab" data-bs-target="#salidas" type="button"
+                role="tab">
+                <i class="bi bi-box-arrow-up-right me-1"></i> Salidas <span class="badge bg-secondary"
+                  id="badgeSalidas">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="cortes-tab" data-bs-toggle="tab" data-bs-target="#cortes" type="button"
+                role="tab">
+                <i class="bi bi-calculator me-1"></i> Cortes de Caja
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="servicios-tab" data-bs-toggle="tab" data-bs-target="#servicios" type="button"
+                role="tab">
+                <i class="bi bi-tools me-1"></i> Servicios <span class="badge bg-info" id="badgeServicios">0</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content pt-3" id="cajaTabsContent">
+
+            <!-- Tab Pendientes -->
+            <div class="tab-pane fade show active" id="pendientes" role="tabpanel">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Subtotal</th>
+                      <th>IVA</th>
+                      <th>Total</th>
+                      <th>Tipo Pago</th>
+                      <th>Creado por</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listaPendientes">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab Pagadas -->
+            <div class="tab-pane fade" id="pagadas" role="tabpanel">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Subtotal</th>
+                      <th>IVA</th>
+                      <th>Total</th>
+                      <th>Tipo Pago</th>
+                      <th>Creado por</th>
+                      <th>Cobrado por</th>
+                      <th>Estatus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listaPagadas">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab Canceladas -->
+            <div class="tab-pane fade" id="canceladas" role="tabpanel">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Subtotal</th>
+                      <th>IVA</th>
+                      <th>Total</th>
+                      <th>Tipo Pago</th>
+                      <th>Estatus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listaCanceladas">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab Salidas -->
+            <div class="tab-pane fade" id="salidas" role="tabpanel">
+              <div class="mb-3">
+                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalSalida">
+                  <i class="bi bi-plus-circle me-1"></i> Nueva Salida
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Fecha</th>
+                      <th>Concepto</th>
+                      <th>Categoría</th>
+                      <th>Descripción</th>
+                      <th>Método</th>
+                      <th>Usuario</th>
+                      <th>Monto</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listaSalidas">
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-end mt-3">
+                <h5>Total Salidas: <span class="text-danger" id="totalSalidasTab">$0.00</span></h5>
+              </div>
+            </div>
+
+            <!-- Tab Cortes de Caja -->
+            <div class="tab-pane fade" id="cortes" role="tabpanel">
+              <div class="row mb-4">
+                <div class="col-md-8">
+                  <div class="alert alert-info mb-0" id="alertCorte">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <span id="infoCorte">Solo usuarios con rol CEO, Gerente General o Admin pueden realizar cortes de
+                      caja.</span>
+                  </div>
+                </div>
+                <div class="col-md-4 text-end">
+                  <button class="btn btn-primary btn-lg" id="btnRealizarCorte" onclick="realizarCorte()"
+                    style="display: none;">
+                    <i class="bi bi-calculator me-2"></i> Realizar Corte
+                  </button>
+                </div>
+              </div>
+
+              <!-- Historial de Cortes -->
+              <h6 class="mb-3"><i class="bi bi-clock-history me-2"></i>Historial de Cortes</h6>
+              <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>#</th>
+                      <th>Fecha Corte</th>
+                      <th>Período</th>
+                      <th>Usuario</th>
+                      <th>Notas Pagadas</th>
+                      <th>Efectivo</th>
+                      <th>Transferencia</th>
+                      <th>Crédito</th>
+                      <th>Salidas</th>
+                      <th>Total Caja</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listaCortes">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Servicios -->
+          <div class="tab-pane fade" id="servicios" role="tabpanel">
+            <ul class="nav nav-pills mb-3">
+              <li class="nav-item">
+                <button class="nav-link active" id="servPendientes-tab" data-bs-toggle="pill"
+                  data-bs-target="#servPendientes" type="button">
+                  <i class="bi bi-clock-history me-1"></i>Pendientes de Cobro
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" id="servPagadas-tab" data-bs-toggle="pill" data-bs-target="#servPagadas"
+                  type="button">
+                  <i class="bi bi-check-circle me-1"></i>Pagadas
+                </button>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <!-- Sub-tab: Servicios Pendientes -->
+              <div class="tab-pane fade show active" id="servPendientes">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>#Serv</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Equipos</th>
+                        <th>Estatus</th>
+                        <th>Total</th>
+                        <th>Abonado</th>
+                        <th>Resta</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="listaServiciosPendientes"></tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- Sub-tab: Servicios Pagados -->
+              <div class="tab-pane fade" id="servPagadas">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>#Serv</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Equipos</th>
+                        <th>Estatus</th>
+                        <th>Total</th>
+                        <th>Tipo Pago</th>
+                        <th>Cobrado por</th>
+                        <th>Pago</th>
+                      </tr>
+                    </thead>
+                    <tbody id="listaServiciosPagadas"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      </div>
+
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- Modal para Nueva Salida -->
+  <div class="modal fade" id="modalSalida" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white">
+          <h5 class="modal-title"><i class="bi bi-box-arrow-up-right me-2"></i>Nueva Salida de Caja</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formSalida">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="conceptoSalida" class="form-label">Concepto <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="conceptoSalida"
+                  placeholder="Ej: Gasolina, Pago proveedor..." required>
+              </div>
+              <div class="col-md-6">
+                <label for="categoriaSalida" class="form-label">Categoría</label>
+                <select class="form-select" id="categoriaSalida">
+                  <option value="Gasolina">⛽ Gasolina</option>
+                  <option value="Pago Proveedor">🏪 Pago Proveedor</option>
+                  <option value="Servicios">💡 Servicios (Luz, Agua, Gas)</option>
+                  <option value="Renta">🏠 Renta</option>
+                  <option value="Nómina">👥 Nómina</option>
+                  <option value="Mantenimiento">🔧 Mantenimiento</option>
+                  <option value="Papelería">📄 Papelería</option>
+                  <option value="Comida">🍔 Comida</option>
+                  <option value="Transporte">🚗 Transporte</option>
+                  <option value="Otros">📦 Otros</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="descripcionSalida" class="form-label">Descripción</label>
+                <textarea class="form-control" id="descripcionSalida" rows="2"
+                  placeholder="Detalles adicionales..."></textarea>
+              </div>
+              <div class="col-md-6">
+                <label for="montoSalida" class="form-label">Monto <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input type="number" step="0.01" class="form-control" id="montoSalida" placeholder="0.00" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="metodoSalida" class="form-label">Método de Pago</label>
+                <select class="form-select" id="metodoSalida">
+                  <option value="Efectivo">💵 Efectivo</option>
+                  <option value="Transferencia">🏦 Transferencia</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-secondary" id="btnGuardarSalida">
+            <i class="bi bi-save me-1"></i> Guardar Salida
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MODALES — Apertura de Turno
+  ══════════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="modalAbrirTurno" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title"><i class="bi bi-lock-fill me-2"></i>Apertura de Turno</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Efectivo Inicial <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input type="number" step="0.01" min="0" class="form-control" id="efectivoInicial" placeholder="0.00">
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Notas</label>
+            <textarea class="form-control" id="notasApertura" rows="2"
+              placeholder="Observaciones del turno..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-success" id="btnConfirmarApertura">
+            <i class="bi bi-check-lg me-1"></i>Abrir Turno
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cierre de Turno -->
+  <div class="modal fade" id="modalCerrarTurno" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title"><i class="bi bi-x-circle-fill me-2"></i>Cierre de Turno</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-info d-flex justify-content-between">
+            <span>Efectivo Esperado (sistema):</span>
+            <strong id="cierreEfectivoEsperado">$0.00</strong>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Efectivo Físico Contado <span class="text-danger">*</span></label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text">$</span>
+              <input type="number" step="0.01" min="0" class="form-control" id="efectivoCierre" placeholder="0.00">
+            </div>
+          </div>
+          <div class="alert alert-light d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Diferencia:</span>
+            <span id="diferenciaCierre" class="fs-5 fw-bold">$0.00</span>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Notas del cierre</label>
+            <textarea class="form-control" id="notasCierre" rows="2" placeholder="Observaciones..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarCierre">
+            <i class="bi bi-lock me-1"></i>Confirmar Cierre
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Cobro (multi-método) -->
+  <div class="modal fade" id="modalPago" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title"><i class="bi bi-cash-coin me-2"></i>Procesar Cobro — <span
+              id="pagoTipoLabel">Venta</span> #<span id="pagoNotaId"></span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-4 text-center">
+              <div class="small text-muted">Total nota</div>
+              <div class="fs-4 fw-bold" id="pagoTotalNota">$0.00</div>
+            </div>
+            <div class="col-4 text-center">
+              <div class="small text-muted">Ya abonado</div>
+              <div class="fs-5 text-primary" id="pagoAbonado">$0.00</div>
+            </div>
+            <div class="col-4 text-center">
+              <div class="small text-muted">Saldo a cobrar</div>
+              <div class="fs-4 fw-bold text-danger" id="pagoSaldo">$0.00</div>
+            </div>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong>Métodos de Pago</strong>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="btnAgregarPago">
+              <i class="bi bi-plus-lg me-1"></i>Agregar método
+            </button>
+          </div>
+          <div id="listaPagosModal"></div>
+          <div class="alert alert-light d-flex justify-content-between mt-2">
+            <span>Total ingresado: <strong id="pagoTotalIngresado">$0.00</strong></span>
+            <span>Diferencia: <span id="pagoDiferencia" class="fw-bold">$0.00</span></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-success btn-lg" id="btnConfirmarPago" disabled>
+            <i class="bi bi-check-lg me-1"></i>Confirmar Cobro
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación genérico -->
+  <div class="modal fade" id="modalConfirmCaja" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title"><i class="bi bi-question-circle me-1"></i>Confirmar acción</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="cajaCfmBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="cajaBtnConfirmar">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>Neocode Innovations</span></strong>. Todos los derechos reservados
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/umd/simple-datatables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tinymce@7.0.1/tinymce.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/caja.js"></script>
+
+</body>
+
+</html>

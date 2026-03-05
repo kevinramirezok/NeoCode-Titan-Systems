@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>Cotizaciones - Sistema Neocode</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+
+    <!-- Favicons -->
+    <link href="assets/img/NC.jpeg" rel="icon">
+    <link href="assets/img/NC.jpeg" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,600,600i,700,700i"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.bubble.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/style.min.css" rel="stylesheet">
+
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ======= Header ======= -->
+    <header id="header" class="header fixed-top d-flex align-items-center">
+
+        <div class="d-flex align-items-center justify-content-between">
+            <a href="index.html" class="logo d-flex align-items-center">
+                <img src="assets/img/NC.jpeg" alt="" style="max-height: 36px; border-radius: 8px;">
+                <span class="d-none d-lg-block">Neocode Solutions</span>
+            </a>
+            <i class="bi bi-list toggle-sidebar-btn"></i>
+        </div><!-- End Logo -->
+
+        <!-- Widget de Fecha/Hora en Header -->
+        <div class="d-none d-md-flex align-items-center ms-4 text-dark">
+            <i class="bi bi-calendar3 me-2"></i>
+            <span id="headerDate" class="me-3">-</span>
+            <i class="bi bi-clock me-2"></i>
+            <span id="headerTime" class="fw-bold">--:--:--</span>
+        </div>
+
+        <nav class="header-nav ms-auto">
+            <ul class="d-flex align-items-center">
+                <!-- Widget Clima Mini en Header -->
+                <li class="nav-item me-3 d-none d-lg-block">
+                    <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1">
+                        <i class="bi bi-cloud-sun text-warning me-2" id="headerWeatherIcon"></i>
+                        <span id="headerTemp">--°C</span>
+                        <span class="text-muted ms-2 small" id="headerCity">Cargando...</span>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown pe-3">
+                    <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+                        <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle"
+                            id="headerProfileImg">
+                        <span class="d-none d-md-block dropdown-toggle ps-2" id="headerUserName">Usuario</span>
+                    </a><!-- End Profile Image Icon -->
+
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+                        <li class="dropdown-header">
+                            <h6 id="headerUserFullName">Usuario</h6>
+                            <span id="headerUserRole">Rol</span>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                                <i class="bi bi-person"></i>
+                                <span>Mi Perfil</span>
+                            </a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="#" onclick="cerrarSesion()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Cerrar Sesión</span>
+                            </a>
+                        </li>
+                    </ul><!-- End Profile Dropdown Items -->
+                </li><!-- End Profile Nav -->
+
+            </ul>
+        </nav><!-- End Icons Navigation -->
+
+    </header><!-- End Header -->
+
+    <!-- ======= Sidebar ======= -->
+    <aside id="sidebar" class="sidebar">
+
+        <ul class="sidebar-nav" id="sidebar-nav">
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="index.html">
+                    <i class="bi bi-grid"></i>
+                    <span>Panel Principal</span>
+                </a>
+            </li><!-- End Dashboard Nav -->
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="clientes.html">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Clientes</span>
+                </a>
+            </li><!-- End Clientes Nav -->
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="proveedores.html">
+                    <i class="bi bi-truck"></i>
+                    <span>Proveedores</span>
+                </a>
+            </li><!-- End Proveedores Nav -->
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="inventario.html">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Inventario</span>
+                </a>
+            </li><!-- End Inventario Nav -->
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="nota-venta.html">
+                    <i class="bi bi-receipt"></i>
+                    <span>Nota de Venta</span>
+                </a>
+            </li><!-- End Nota de Venta Nav -->
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="nota-servicio.html">
+                    <i class="bi bi-tools"></i>
+                    <span>Nota de Servicio</span>
+                </a>
+            </li>
+
+            <!-- NUEVO MODULO DE COTIZACIONES -->
+            <li class="nav-item">
+                <a class="nav-link" href="cotizaciones.html">
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                    <span>Cotizaciones</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="caja.html">
+                    <i class="bi bi-cash-coin"></i>
+                    <span>Caja</span>
+                </a>
+            </li><!-- End Caja Nav -->
+
+            <li class="nav-heading" id="navAdminHeading">Administración</li>
+
+            <li class="nav-item" id="navReportes">
+                <a class="nav-link collapsed" href="reportes.html">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Reportes Financieros</span>
+                </a>
+            </li>
+
+            <li class="nav-item" id="navConfiguracion">
+                <a class="nav-link collapsed" href="configuracion.html">
+                    <i class="bi bi-gear"></i>
+                    <span>Configuración</span>
+                </a>
+            </li>
+
+            <li class="nav-item" id="navSesiones">
+                <a class="nav-link collapsed" href="sesiones.html">
+                    <i class="bi bi-people"></i>
+                    <span>Sesiones Activas</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </aside><!-- End Sidebar-->
+
+    <main id="main" class="main">
+
+        <div class="pagetitle">
+            <h1><i class="bi bi-file-earmark-spreadsheet me-2"></i>Cotizaciones</h1>
+            <nav>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active">Cotizaciones</li>
+                </ol>
+            </nav>
+        </div><!-- End Page Title -->
+
+        <section class="section">
+            <div class="row">
+
+                <!-- Formulario de Cotización -->
+                <div class="col-lg-5">
+                    <div class="card" style="border-top: 4px solid #0dcaf0;">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-plus-circle me-2" style="color: #0dcaf0;"></i>Nueva
+                                Cotización</h5>
+
+                            <form id="formCotizacion" class="row g-3">
+
+                                <div class="col-12">
+                                    <label for="buscarCliente" class="form-label">Cliente <span
+                                            class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="buscarCliente"
+                                            placeholder="Buscar por nombre, teléfono o RFC..." autocomplete="off">
+                                    </div>
+                                    <input type="hidden" id="cliente" required>
+                                    <div id="resultadosClientes" class="list-group position-absolute w-100"
+                                        style="z-index: 1000; max-height: 200px; overflow-y: auto; display: none;">
+                                    </div>
+                                    <div id="clienteSeleccionado" class="alert alert-info py-2 mt-2"
+                                        style="display: none;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="bi bi-person-check me-2"></i>
+                                                <strong id="nombreClienteSeleccionado">-</strong>
+                                            </div>
+                                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                                onclick="limpiarCliente()">
+                                                <i class="bi bi-x"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Impuestos</label>
+                                    <div class="d-flex gap-3 align-items-center bg-light p-2 rounded">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="checkIva"
+                                                onchange="calcularTotales()">
+                                            <label class="form-check-label" for="checkIva">+ IVA (16%)</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="checkRetencion"
+                                                onchange="calcularTotales()">
+                                            <label class="form-check-label" for="checkRetencion">- Ret. ISR
+                                                (1.25%)</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Buscador de Productos/Servicios -->
+                                <div class="col-12 mt-3">
+                                    <label class="form-label"><i class="bi bi-box-seam me-1"></i>Agregar
+                                        Productos/Servicios</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="buscarProducto"
+                                            placeholder="Buscar producto por nombre o código..." autocomplete="off">
+                                    </div>
+                                    <div id="resultadosProductos" class="list-group position-absolute w-100"
+                                        style="z-index: 1000; max-height: 200px; overflow-y: auto; display: none;">
+                                    </div>
+                                </div>
+
+                                <!-- Agregar Servicio Manual -->
+                                <div class="col-12">
+                                    <div class="card bg-light">
+                                        <div class="card-body py-2">
+                                            <small class="text-muted">O agregar manual:</small>
+                                            <div class="row g-2 mt-1">
+                                                <div class="col-5">
+                                                    <input type="text" class="form-control form-control-sm"
+                                                        id="servicioDescripcion" placeholder="Descripción">
+                                                </div>
+                                                <div class="col-2">
+                                                    <input type="number" class="form-control form-control-sm"
+                                                        id="servicioCantidad" placeholder="Cant" value="1" min="1">
+                                                </div>
+                                                <div class="col-3">
+                                                    <input type="number" step="0.01"
+                                                        class="form-control form-control-sm" id="servicioPrecio"
+                                                        placeholder="Precio">
+                                                </div>
+                                                <div class="col-2">
+                                                    <button type="button" class="btn btn-sm btn-info text-white w-100"
+                                                        onclick="agregarServicioManual()">
+                                                        <i class="bi bi-plus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Lista de Items -->
+                                <div class="col-12 mt-3">
+                                    <label class="form-label"><i class="bi bi-cart3 me-1"></i>Items a Cotizar</label>
+                                    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                                        <table class="table table-sm table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th style="width: 40%">Descripción</th>
+                                                    <th style="width: 15%">Cant</th>
+                                                    <th style="width: 20%">P. Unit</th>
+                                                    <th style="width: 20%">Total</th>
+                                                    <th style="width: 5%"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="itemsNota">
+                                                <tr>
+                                                    <td colspan="5" class="text-center text-muted py-4">
+                                                        Sin items agregados
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Totales -->
+                                <div class="col-12">
+                                    <div class="card bg-light border-info">
+                                        <div class="card-body py-2">
+                                            <div class="row">
+                                                <div class="col-6 text-end">Subtotal:</div>
+                                                <div class="col-6 text-end fw-bold" id="displaySubtotal">$0.00</div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6 text-end">IVA (16%):</div>
+                                                <div class="col-6 text-end" id="displayIva">$0.00</div>
+                                            </div>
+                                            <div class="row" id="rowRetencion" style="display: none;">
+                                                <div class="col-6 text-end text-muted">Ret. ISR (1.25%):</div>
+                                                <div class="col-6 text-end text-muted" id="displayIsr">-$0.00</div>
+                                            </div>
+                                            <hr class="my-2">
+                                            <div class="row">
+                                                <div class="col-6 text-end"><strong>TOTAL:</strong></div>
+                                                <div class="col-6 text-end fs-4 text-primary fw-bold" id="displayTotal">
+                                                    $0.00</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Campos ocultos -->
+                                <input type="hidden" id="subtotal" value="0">
+                                <input type="hidden" id="ivaValor" value="0">
+                                <input type="hidden" id="total" value="0">
+
+                                <div class="col-12 mt-4">
+                                    <label class="form-label">Vigencia (días)</label>
+                                    <select class="form-select" id="vigencia">
+                                        <option value="7">7 Días</option>
+                                        <option value="15" selected>15 Días</option>
+                                        <option value="30">30 Días</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-info text-white w-100 btn-lg shadow-sm">
+                                        <i class="bi bi-save me-1"></i> Guardar Cotización
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+                </div><!-- End Formulario -->
+
+                <!-- Lista de Cotizaciones -->
+                <div class="col-lg-7">
+                    <div class="card" style="border-top: 4px solid #6c757d;">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="bi bi-clock-history me-2"
+                                    style="color: #6c757d;"></i>Historial de Cotizaciones</h5>
+
+                            <!-- Filtros -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-5">
+                                    <div class="input-group">
+                                        <span class="input-group-text">Estado</span>
+                                        <select class="form-select" id="filtroEstatus">
+                                            <option value="">Todas</option>
+                                            <option value="Pendiente">Pendiente</option>
+                                            <option value="Aceptada">Aceptada</option>
+                                            <option value="Vencida">Vencida</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="d-flex gap-2">
+                                        <input type="text" class="form-control" placeholder="Buscar cliente..."
+                                            id="filtroCliente">
+                                        <button class="btn btn-secondary"><i class="bi bi-search"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabla -->
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Folio</th>
+                                            <th>Fecha</th>
+                                            <th>Cliente</th>
+                                            <th>Total</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="listaCotizaciones">
+                                        <!-- Ejemplo estático para demo visual -->
+                                        <tr>
+                                            <td><strong>C-1001</strong></td>
+                                            <td>16/02/2026</td>
+                                            <td>Juan Pérez</td>
+                                            <td class="fw-bold">$1,500.00</td>
+                                            <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" title="Imprimir/PDF"><i
+                                                        class="bi bi-printer"></i></button>
+                                                <button class="btn btn-sm btn-outline-success"
+                                                    title="Convertir a Venta"><i class="bi bi-check-lg"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger" title="Eliminar"><i
+                                                        class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div><!-- End Lista -->
+
+            </div>
+        </section>
+
+    </main><!-- End #main -->
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+
+    <script>
+        // ==========================================
+        // LOGICA DE COTIZACIONES (FRONTEND BASICO)
+        // ==========================================
+
+        // Variables globales
+        let itemsCarrito = [];
+        let todosLosProductos = [];
+
+        // Configuración API
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+            ? 'api'
+            : 'https://neocode.com.mx/Sistemaneo/api';
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarProductos();
+            // cargarCotizaciones(); // Pendiente de conexión real
+        });
+
+        // Cargar productos para buscador
+        async function cargarProductos() {
+            try {
+                const response = await fetchConAuth(`${API_URL}/productos.php`);
+                if (response) {
+                    const result = await response.json();
+                    if (result.success) todosLosProductos = result.data || [];
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // Buscador de Clientes (Simulado/Reutilizado)
+        let clienteTimeout;
+        document.getElementById('buscarCliente').addEventListener('input', (e) => {
+            clearTimeout(clienteTimeout);
+            const term = e.target.value.toLowerCase();
+            if (term.length < 2) return document.getElementById('resultadosClientes').style.display = 'none';
+
+            clienteTimeout = setTimeout(async () => {
+                // Reutilizamos endpoint clientes.php
+                try {
+                    const res = await fetchConAuth(`${API_URL}/clientes.php`);
+                    const data = await res.json();
+                    const clientes = (data.data || data).filter(c =>
+                        (c.nombre + ' ' + c.apellido_p).toLowerCase().includes(term)
+                    ).slice(0, 5);
+
+                    const html = clientes.map(c => `
+                    <a href="#" class="list-group-item list-group-item-action" onclick="seleccionarCliente(${c.id_cliente}, '${c.nombre} ${c.apellido_p}')">
+                        <strong>${c.nombre} ${c.apellido_p}</strong> <br> <small class="text-muted">${c.tel1 || ''}</small>
+                    </a>
+                `).join('');
+                    const div = document.getElementById('resultadosClientes');
+                    div.innerHTML = html || '<div class="p-2 text-muted">No encontrado</div>';
+                    div.style.display = 'block';
+                } catch (e) { }
+            }, 500);
+        });
+
+        function seleccionarCliente(id, nombre) {
+            document.getElementById('cliente').value = id;
+            document.getElementById('nombreClienteSeleccionado').textContent = nombre;
+            document.getElementById('clienteSeleccionado').style.display = 'block';
+            document.getElementById('buscarCliente').value = '';
+            document.getElementById('resultadosClientes').style.display = 'none';
+        }
+
+        function limpiarCliente() {
+            document.getElementById('cliente').value = '';
+            document.getElementById('clienteSeleccionado').style.display = 'none';
+        }
+
+        // Buscador de Productos
+        document.getElementById('buscarProducto').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const div = document.getElementById('resultadosProductos');
+            if (term.length < 2) { div.style.display = 'none'; return; }
+
+            const hits = todosLosProductos.filter(p =>
+                p.nombre.toLowerCase().includes(term) || (p.codigo && p.codigo.toLowerCase().includes(term))
+            ).slice(0, 5);
+
+            div.innerHTML = hits.map(p => `
+            <a href="#" class="list-group-item list-group-item-action" onclick="agregarProducto(${p.id_producto}, '${p.nombre}', ${p.precio_venta})">
+                <div class="d-flex justify-content-between">
+                    <span>${p.nombre}</span>
+                    <strong class="text-success">$${p.precio_venta}</strong>
+                </div>
+            </a>
+        `).join('');
+            div.style.display = 'block';
+        });
+
+        function agregarProducto(id, nombre, precio) {
+            itemsCarrito.push({
+                id: id,
+                descripcion: nombre,
+                cantidad: 1,
+                precio_venta: parseFloat(precio || 0)
+            });
+            document.getElementById('resultadosProductos').style.display = 'none';
+            document.getElementById('buscarProducto').value = '';
+            renderItems();
+        }
+
+        function agregarServicioManual() {
+            const desc = document.getElementById('servicioDescripcion').value;
+            const precio = parseFloat(document.getElementById('servicioPrecio').value);
+            const cant = parseFloat(document.getElementById('servicioCantidad').value);
+
+            if (!desc || !precio) return alert('Datos incompletos');
+
+            itemsCarrito.push({
+                id: null,
+                descripcion: desc,
+                cantidad: cant,
+                precio_venta: precio
+            });
+
+            // Limpiar
+            document.getElementById('servicioDescripcion').value = '';
+            document.getElementById('servicioPrecio').value = '';
+            renderItems();
+        }
+
+        function renderItems() {
+            const tbody = document.getElementById('itemsNota');
+            if (itemsCarrito.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Sin items</td></tr>';
+                calcularTotales();
+                return;
+            }
+
+            tbody.innerHTML = itemsCarrito.map((item, idx) => `
+            <tr>
+                <td>${item.descripcion}</td>
+                <td><input type="number" class="form-control form-control-sm" value="${item.cantidad}" onchange="actualizarCant(${idx}, this.value)"></td>
+                <td>$${item.precio_venta.toFixed(2)}</td>
+                <td class="fw-bold">$${(item.cantidad * item.precio_venta).toFixed(2)}</td>
+                <td><button class="btn btn-sm btn-outline-danger border-0" onclick="eliminarItem(${idx})"><i class="bi bi-x"></i></button></td>
+            </tr>
+        `).join('');
+            calcularTotales();
+        }
+
+        function actualizarCant(idx, val) {
+            itemsCarrito[idx].cantidad = parseFloat(val);
+            renderItems();
+        }
+
+        function eliminarItem(idx) {
+            itemsCarrito.splice(idx, 1);
+            renderItems();
+        }
+
+        function calcularTotales() {
+            let subtotal = 0;
+            itemsCarrito.forEach(i => subtotal += i.cantidad * i.precio_venta);
+
+            const tieneIva = document.getElementById('checkIva').checked;
+            const tieneRet = document.getElementById('checkRetencion').checked;
+
+            let iva = tieneIva ? subtotal * 0.16 : 0;
+            let ret = tieneRet ? subtotal * 0.0125 : 0;
+            let total = subtotal + iva - ret;
+
+            document.getElementById('displaySubtotal').textContent = '$' + subtotal.toLocaleString('es-MX', { minimumFractionDigits: 2 });
+            document.getElementById('displayIva').textContent = '$' + iva.toLocaleString('es-MX', { minimumFractionDigits: 2 });
+
+            const rowRet = document.getElementById('rowRetencion');
+            if (ret > 0) {
+                rowRet.style.display = 'flex';
+                document.getElementById('displayIsr').textContent = '-$' + ret.toLocaleString('es-MX', { minimumFractionDigits: 2 });
+            } else {
+                rowRet.style.display = 'none';
+            }
+
+            document.getElementById('displayTotal').textContent = '$' + total.toLocaleString('es-MX', { minimumFractionDigits: 2 });
+        }
+
+        // Guardar (Simulado por ahora)
+        document.getElementById('formCotizacion').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!document.getElementById('cliente').value) return alert('Seleccione un cliente');
+            if (itemsCarrito.length === 0) return alert('Agregue items');
+
+            alert('Cotización creada exitosamente (Simulación)');
+            // Aquí iría el fetch a api/cotizaciones.php
+        });
+
+        // Cerrar buscadores al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#buscarCliente')) document.getElementById('resultadosClientes').style.display = 'none';
+            if (!e.target.closest('#buscarProducto')) document.getElementById('resultadosProductos').style.display = 'none';
+        });
+
+    </script>
+
+</body>
+
+</html>

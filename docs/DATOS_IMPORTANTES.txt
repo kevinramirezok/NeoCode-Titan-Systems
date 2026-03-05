@@ -1,0 +1,163 @@
+================================================================================
+                         DATOS IMPORTANTES - NEOCODE
+================================================================================
+
+Sistema: Neocode Solutions - Sistema de Punto de Venta
+Versión: 1.1.0 (Actualización de Seguridad)
+Última actualización: 18 de enero de 2026
+
+--------------------------------------------------------------------------------
+                          CREDENCIALES DE SERVIDOR
+--------------------------------------------------------------------------------
+
+Hosting: [tu_hosting]
+URL del sistema: https://neocode.com.mx/Sistemaneo/
+API Base: https://neocode.com.mx/Sistemaneo/api/
+
+--------------------------------------------------------------------------------
+                          BASE DE DATOS MySQL
+--------------------------------------------------------------------------------
+
+Host: [tu_host_mysql]
+Base de datos: [nombre_bd]
+Usuario: [usuario_bd]
+Contraseña: [contraseña_bd]
+
+--------------------------------------------------------------------------------
+                          TABLAS DEL SISTEMA
+--------------------------------------------------------------------------------
+
+Tablas principales:
+- usuarios              (Usuarios del sistema)
+- sesiones_activas      (Sesiones con tokens)
+- clientes              (Catálogo de clientes)
+- productos             (Inventario)
+- notas_venta           (Ventas realizadas)
+- detalles_nota         (Productos por nota)
+- abonos                (Pagos parciales)
+- salidas_caja          (Gastos/retiros)
+- sucursales            (Multi-sucursal)
+- proveedores           (Catálogo proveedores)
+- configuracion         (Ajustes del sistema)
+- licencia              (Clave de activación)
+
+Tablas de seguridad (NUEVAS v1.1.0):
+- rate_limit            (Control de peticiones por IP)
+- log_auditoria         (Registro de todas las acciones)
+
+--------------------------------------------------------------------------------
+                      ARCHIVOS DE SEGURIDAD (NUEVOS)
+--------------------------------------------------------------------------------
+
+📁 api/middleware.php - ARCHIVO CRÍTICO DE SEGURIDAD
+   Funciones:
+   - requireAuth()         → Valida Bearer Token
+   - requireRole([roles])  → Verifica rol del usuario
+   - requireCEO()          → Solo LeonelRamirez
+   - checkRateLimit()      → 100 peticiones/minuto por IP
+   - checkLoginRateLimit() → 5 intentos login/15 min por IP
+   - logAuditoria()        → Registra todas las acciones
+   - validateInput()       → Sanitiza entradas
+
+📁 api/config.php - CONFIGURACIÓN SEGURA
+   - CORS restringido (solo dominios autorizados)
+   - Headers de seguridad HTTP
+   - Conexión PDO con prepared statements
+
+--------------------------------------------------------------------------------
+                          CLAVES DE LICENCIA
+--------------------------------------------------------------------------------
+
+Formato: NEOCODE-[PLAN]-[AÑO]-[NÚMERO]
+
+Planes disponibles:
+- BASIC      → 2 usuarios máx
+- PRO        → 5 usuarios máx
+- BUSINESS   → 15 usuarios máx
+- ENTERPRISE → 50 usuarios máx
+
+Clave CEO: NEOCODE-ENTERPRISE-LEONEL-CEO
+
+Ver archivo: CLAVES_ACTIVACION_NEOCODE.txt
+
+--------------------------------------------------------------------------------
+                      ARCHIVOS ELIMINADOS (PELIGROSOS)
+--------------------------------------------------------------------------------
+
+⚠️  Los siguientes archivos fueron ELIMINADOS por seguridad:
+
+❌ api/eliminar_todo.php      - Borraba TODA la base de datos
+❌ api/eliminar_clientes.php  - Borraba todos los clientes
+❌ api/importar_clientes.php  - Permitía inyección de datos
+❌ api/clientes_import.json   - Archivo de datos expuesto
+
+¡NO RECREAR ESTOS ARCHIVOS!
+
+--------------------------------------------------------------------------------
+                          SEGURIDAD IMPLEMENTADA
+--------------------------------------------------------------------------------
+
+✅ Autenticación Bearer Token en todas las APIs
+✅ Rate Limiting (anti brute-force)
+✅ Log de auditoría completo
+✅ CORS restringido a dominios autorizados
+✅ Headers de seguridad HTTP
+✅ Prepared statements (anti SQL injection)
+✅ Sanitización XSS en frontend
+✅ Roles y permisos por usuario
+✅ Sesiones con tokens únicos
+
+--------------------------------------------------------------------------------
+                          ORÍGENES CORS PERMITIDOS
+--------------------------------------------------------------------------------
+
+✅ https://neocode.com.mx
+✅ http://localhost
+✅ http://127.0.0.1
+✅ file:// (aplicación Electron)
+
+--------------------------------------------------------------------------------
+                          CONTACTOS DE SOPORTE
+--------------------------------------------------------------------------------
+
+Email: contacto@neocode.com.mx
+Web: https://neocode.com.mx
+
+--------------------------------------------------------------------------------
+                          VERSIONES
+--------------------------------------------------------------------------------
+
+v1.1.0 (18 Enero 2026) - Actualización de Seguridad
+  - Middleware de autenticación
+  - Rate limiting
+  - Sistema de auditoría
+  - CORS restringido
+  - Headers de seguridad
+  - Sistema de licencias por planes
+  - Eliminación de archivos peligrosos
+
+v1.0.0 (Enero 2026)
+  - Lanzamiento inicial
+
+--------------------------------------------------------------------------------
+                          COMANDOS ÚTILES
+--------------------------------------------------------------------------------
+
+Desarrollo local:
+  npm start         → Ejecutar app Electron
+
+Compilar instalador:
+  npm run build     → Genera Neocode_Solutions_Setup_X.X.X.exe
+
+--------------------------------------------------------------------------------
+                              NOTAS ADICIONALES
+--------------------------------------------------------------------------------
+
+• El usuario CEO (LeonelRamirez) tiene acceso total al sistema
+• Los tokens de sesión expiran automáticamente
+• Todas las acciones quedan registradas en log_auditoria
+• La app de escritorio v1.1.0 incluye todas las mejoras de seguridad
+
+================================================================================
+                    © 2026 Neocode Solutions - Todos los derechos reservados
+================================================================================

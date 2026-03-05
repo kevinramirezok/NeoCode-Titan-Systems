@@ -1,0 +1,613 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Proveedores - Sistema Neocode</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/NC.jpeg" rel="icon">
+  <link href="assets/img/NC.jpeg" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.bubble.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/style.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/NC.jpeg" alt="" style="max-height: 36px; border-radius: 8px;">
+        <span class="d-none d-lg-block">Neocode Solutions</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+
+    <!-- Widget de Fecha/Hora en Header -->
+    <div class="d-none d-md-flex align-items-center ms-4 text-dark">
+      <i class="bi bi-calendar3 me-2"></i>
+      <span id="headerDate" class="me-3">-</span>
+      <i class="bi bi-clock me-2"></i>
+      <span id="headerTime" class="fw-bold">--:--:--</span>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <!-- Widget Clima Mini en Header -->
+        <li class="nav-item me-3 d-none d-lg-block">
+          <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1">
+            <i class="bi bi-cloud-sun text-warning me-2" id="headerWeatherIcon"></i>
+            <span id="headerTemp">--°C</span>
+            <span class="text-muted ms-2 small" id="headerCity">Cargando...</span>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" id="headerProfileImg">
+            <span class="d-none d-md-block dropdown-toggle ps-2" id="headerUserName">Usuario</span>
+          </a><!-- End Profile Image Icon -->
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6 id="headerUserFullName">Usuario</h6>
+              <span id="headerUserRole">Rol</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>Mi Perfil</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#" onclick="cerrarSesion()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Cerrar Sesión</span>
+              </a>
+            </li>
+          </ul><!-- End Profile Dropdown Items -->
+        </li><!-- End Profile Nav -->
+
+      </ul>
+    </nav><!-- End Icons Navigation -->
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>Panel Principal</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="clientes.html">
+          <i class="bi bi-people-fill"></i>
+          <span>Clientes</span>
+        </a>
+      </li><!-- End Clientes Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link" href="proveedores.html">
+          <i class="bi bi-truck"></i>
+          <span>Proveedores</span>
+        </a>
+      </li><!-- End Proveedores Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="inventario.html">
+          <i class="bi bi-box-seam"></i>
+          <span>Inventario</span>
+        </a>
+      </li><!-- End Inventario Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-venta.html">
+          <i class="bi bi-receipt"></i>
+          <span>Nota de Venta</span>
+        </a>
+      </li><!-- End Nota de Venta Nav -->
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-servicio.html">
+          <i class="bi bi-tools"></i>
+          <span>Nota de Servicio</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="cotizaciones.html">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+          <span>Cotizaciones</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="caja.html">
+          <i class="bi bi-cash-coin"></i>
+          <span>Caja</span>
+        </a>
+      </li><!-- End Caja Nav -->
+
+      <li class="nav-heading" id="navAdminHeading">Administración</li>
+
+      <li class="nav-item" id="navReportes">
+        <a class="nav-link collapsed" href="reportes.html">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Reportes Financieros</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSucursales">
+        <a class="nav-link collapsed" href="sucursales.html">
+          <i class="bi bi-building"></i>
+          <span>Sucursales</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navReporteConsolidado">
+        <a class="nav-link collapsed" href="reporte-consolidado.html">
+          <i class="bi bi-bar-chart-line"></i>
+          <span>Reporte Consolidado</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navUsuarios">
+        <a class="nav-link collapsed" href="usuarios.html">
+          <i class="bi bi-person-badge"></i>
+          <span>Usuarios</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navConfiguracion">
+        <a class="nav-link collapsed" href="configuracion.html">
+          <i class="bi bi-gear"></i>
+          <span>Configuración</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSesiones">
+        <a class="nav-link collapsed" href="sesiones.html">
+          <i class="bi bi-people"></i>
+          <span>Sesiones Activas</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1><i class="bi bi-truck me-2"></i>Gestión de Proveedores</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item active">Proveedores</li>
+        </ol>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <section class="section">
+      <div class="row">
+
+        <!-- Formulario de Proveedor -->
+        <div class="col-lg-4">
+          <div class="card" style="border-top: 4px solid #ff771d;">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-plus-circle me-2" style="color: #ff771d;"></i>Nuevo Proveedor</h5>
+
+              <form id="formProveedor" class="row g-3">
+                <input type="hidden" id="proveedorId">
+
+                <div class="col-12">
+                  <label for="nombre" class="form-label">Nombre / Empresa <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="nombre" required>
+                </div>
+
+                <div class="col-12">
+                  <label for="razonSocial" class="form-label">Razón Social</label>
+                  <input type="text" class="form-control" id="razonSocial">
+                </div>
+
+                <div class="col-12">
+                  <label for="rfc" class="form-label">RFC</label>
+                  <input type="text" class="form-control" id="rfc" maxlength="13">
+                </div>
+
+                <div class="col-12">
+                  <label for="contacto" class="form-label">Contacto</label>
+                  <input type="text" class="form-control" id="contacto">
+                </div>
+
+                <div class="col-6">
+                  <label for="telefono" class="form-label">Teléfono</label>
+                  <input type="tel" class="form-control" id="telefono">
+                </div>
+
+                <div class="col-6">
+                  <label for="celular" class="form-label">Celular</label>
+                  <input type="tel" class="form-control" id="celular">
+                </div>
+
+                <div class="col-12">
+                  <label for="correo" class="form-label">Correo Electrónico</label>
+                  <input type="email" class="form-control" id="correo">
+                </div>
+
+                <div class="col-12">
+                  <label for="direccion" class="form-label">Dirección</label>
+                  <textarea class="form-control" id="direccion" rows="2"></textarea>
+                </div>
+
+                <hr>
+                <h6 class="text-muted">Datos Bancarios</h6>
+
+                <div class="col-12">
+                  <label for="banco" class="form-label">Banco</label>
+                  <input type="text" class="form-control" id="banco">
+                </div>
+
+                <div class="col-6">
+                  <label for="cuenta" class="form-label">No. Cuenta</label>
+                  <input type="text" class="form-control" id="cuenta">
+                </div>
+
+                <div class="col-6">
+                  <label for="clabe" class="form-label">CLABE</label>
+                  <input type="text" class="form-control" id="clabe" maxlength="18">
+                </div>
+
+                <div class="col-12">
+                  <label for="notas" class="form-label">Notas</label>
+                  <textarea class="form-control" id="notas" rows="2"></textarea>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-save me-1"></i> Guardar Proveedor
+                  </button>
+                </div>
+
+                <div class="col-12">
+                  <button type="button" class="btn btn-secondary w-100" onclick="limpiarFormulario()">
+                    <i class="bi bi-x-circle me-1"></i> Limpiar
+                  </button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div><!-- End Formulario -->
+
+        <!-- Lista de Proveedores -->
+        <div class="col-lg-8">
+          <div class="card" style="border-top: 4px solid #2563eb;">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-list-ul me-2" style="color: #2563eb;"></i>Lista de Proveedores</h5>
+
+              <!-- Buscador -->
+              <div class="row mb-3">
+                <div class="col-md-8">
+                  <input type="text" class="form-control" id="buscarProveedor" placeholder="Buscar proveedor...">
+                </div>
+                <div class="col-md-4">
+                  <button class="btn btn-outline-primary w-100" onclick="cargarProveedores()">
+                    <i class="bi bi-search"></i> Buscar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tabla de Proveedores -->
+              <div class="table-responsive">
+                <table class="table table-hover" id="tablaProveedores">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nombre</th>
+                      <th>Contacto</th>
+                      <th>Teléfono</th>
+                      <th>RFC</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listaProveedores">
+                    <!-- Se llena dinámicamente -->
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div><!-- End Lista -->
+
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>Neocode Innovations</span></strong>. Todos los derechos reservados
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/umd/simple-datatables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tinymce@7.0.1/tinymce.min.js"></script>
+
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js"></script>
+
+  <!-- Scripts del módulo -->
+  <script>
+    const API_URL = 'https://neocode.com.mx/Sistemaneo/api';
+
+    // getAuthHeaders viene de api.js (con proteccion anti-loop)
+
+    // fetchConAuth viene de api.js (con proteccion anti-loop)
+
+    // Cargar proveedores al iniciar
+    document.addEventListener('DOMContentLoaded', function () {
+      cargarProveedores();
+    });
+
+    // Enviar formulario
+    document.getElementById('formProveedor').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const id = document.getElementById('proveedorId').value;
+      const proveedor = {
+        nombre: document.getElementById('nombre').value,
+        razon_social: document.getElementById('razonSocial').value,
+        rfc: document.getElementById('rfc').value,
+        contacto: document.getElementById('contacto').value,
+        telefono: document.getElementById('telefono').value,
+        celular: document.getElementById('celular').value,
+        correo: document.getElementById('correo').value,
+        direccion: document.getElementById('direccion').value,
+        banco: document.getElementById('banco').value,
+        cuenta: document.getElementById('cuenta').value,
+        clabe: document.getElementById('clabe').value,
+        notas: document.getElementById('notas').value
+      };
+
+      try {
+        let response;
+        if (id) {
+          response = await fetchConAuth(`${API_URL}/proveedores.php?id=${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(proveedor)
+          });
+        } else {
+          response = await fetchConAuth(`${API_URL}/proveedores.php`, {
+            method: 'POST',
+            body: JSON.stringify(proveedor)
+          });
+        }
+        if (!response) return;
+
+        const result = await response.json();
+        if (result.success) {
+          alert(id ? 'Proveedor actualizado correctamente' : 'Proveedor guardado correctamente');
+          limpiarFormulario();
+          cargarProveedores();
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (error) {
+        console.log('Conexión lenta');
+        console.error(error);
+      }
+    });
+
+    // Cargar lista de proveedores
+    async function cargarProveedores() {
+      const buscar = document.getElementById('buscarProveedor').value.toLowerCase();
+
+      try {
+        const response = await fetchConAuth(`${API_URL}/proveedores.php`);
+        if (!response) return;
+        const result = await response.json();
+
+        const tbody = document.getElementById('listaProveedores');
+        tbody.innerHTML = '';
+
+        if (result.success && result.data) {
+          let proveedores = result.data;
+
+          // Filtrar si hay búsqueda
+          if (buscar) {
+            proveedores = proveedores.filter(p =>
+              (p.nombre && p.nombre.toLowerCase().includes(buscar)) ||
+              (p.contacto && p.contacto.toLowerCase().includes(buscar)) ||
+              (p.rfc && p.rfc.toLowerCase().includes(buscar))
+            );
+          }
+
+          proveedores.forEach(proveedor => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${proveedor.id_proveedor}</td>
+              <td><strong>${proveedor.nombre}</strong></td>
+              <td>${proveedor.contacto || '-'}</td>
+              <td>${proveedor.telefono || proveedor.celular || '-'}</td>
+              <td>${proveedor.rfc || '-'}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary" onclick="editarProveedor(${proveedor.id_proveedor})">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" onclick="eliminarProveedor(${proveedor.id_proveedor})">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (error) {
+        console.error('Error al cargar proveedores:', error);
+      }
+    }
+
+    // Editar proveedor
+    async function editarProveedor(id) {
+      try {
+        const response = await fetchConAuth(`${API_URL}/proveedores.php?id=${id}`);
+        if (!response) return;
+        const result = await response.json();
+
+        if (result.success && result.data) {
+          const proveedor = result.data;
+          document.getElementById('proveedorId').value = proveedor.id_proveedor;
+          document.getElementById('nombre').value = proveedor.nombre || '';
+          document.getElementById('razonSocial').value = proveedor.razon_social || '';
+          document.getElementById('rfc').value = proveedor.rfc || '';
+          document.getElementById('contacto').value = proveedor.contacto || '';
+          document.getElementById('telefono').value = proveedor.telefono || '';
+          document.getElementById('celular').value = proveedor.celular || '';
+          document.getElementById('correo').value = proveedor.correo || '';
+          document.getElementById('direccion').value = proveedor.direccion || '';
+          document.getElementById('banco').value = proveedor.banco || '';
+          document.getElementById('cuenta').value = proveedor.cuenta || '';
+          document.getElementById('clabe').value = proveedor.clabe || '';
+          document.getElementById('notas').value = proveedor.notas || '';
+
+          // Scroll al formulario
+          document.getElementById('formProveedor').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (error) {
+        alert('Error al cargar proveedor');
+        console.error(error);
+      }
+    }
+
+    // Eliminar proveedor
+    async function eliminarProveedor(id) {
+      if (!confirm('¿Está seguro de eliminar este proveedor?')) return;
+
+      try {
+        const response = await fetchConAuth(`${API_URL}/proveedores.php?id=${id}`, {
+          method: 'DELETE'
+        });
+        if (!response) return;
+        const result = await response.json();
+        if (result.success) {
+          alert('Proveedor eliminado');
+          cargarProveedores();
+        } else {
+          alert('Error al eliminar proveedor');
+        }
+      } catch (error) {
+        alert('Error de conexión');
+        console.error(error);
+      }
+    }
+
+    // Limpiar formulario
+    function limpiarFormulario() {
+      document.getElementById('formProveedor').reset();
+      document.getElementById('proveedorId').value = '';
+    }
+
+    // Buscar al presionar Enter
+    document.getElementById('buscarProveedor').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        cargarProveedores();
+      }
+    });
+  </script>
+
+  <!-- Script de Fecha/Hora/Clima -->
+  <script>
+    function actualizarReloj() {
+      const now = new Date();
+      const hora = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const fechaCorta = now.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+      const headerTime = document.getElementById('headerTime');
+      const headerDate = document.getElementById('headerDate');
+      if (headerTime) headerTime.textContent = hora;
+      if (headerDate) headerDate.textContent = fechaCorta;
+    }
+    async function cargarClima() {
+      try {
+        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=20.6597&longitude=-103.3496&current=temperature_2m,weather_code&timezone=auto');
+        const data = await response.json();
+        if (data.current) {
+          const temp = Math.round(data.current.temperature_2m);
+          const weatherCode = data.current.weather_code;
+          const hour = new Date().getHours();
+          const isNight = hour >= 19 || hour < 7;
+          document.getElementById('headerTemp').textContent = `${temp}°C`;
+          document.getElementById('headerCity').textContent = 'Guadalajara';
+          const iconClass = getWeatherIcon(weatherCode, isNight);
+          document.getElementById('headerWeatherIcon').className = `bi ${iconClass} text-warning me-2`;
+        }
+      } catch (error) { console.log('Error clima:', error); }
+    }
+    function getWeatherIcon(code, isNight) {
+      if (code === 0) return isNight ? 'bi-moon-stars' : 'bi-sun';
+      if (code <= 3) return isNight ? 'bi-cloud-moon' : 'bi-cloud-sun';
+      if (code <= 49) return 'bi-cloud';
+      if (code <= 69) return 'bi-cloud-rain';
+      if (code <= 79) return 'bi-cloud-snow';
+      if (code <= 99) return 'bi-cloud-lightning-rain';
+      return 'bi-cloud';
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+    cargarClima();
+    setInterval(cargarClima, 600000);
+  </script>
+
+  <script src="assets/js/auth.js"></script>
+
+</body>
+
+</html>

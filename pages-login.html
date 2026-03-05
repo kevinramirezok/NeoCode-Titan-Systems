@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Login - Neocode Solutions</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/NC.jpeg" rel="icon">
+  <link href="assets/img/NC.jpeg" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e1b4b 100%);
+      min-height: 100vh;
+    }
+
+    .login-card {
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .login-header {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .login-header::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .login-header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: 20%;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+    }
+
+    .login-header img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-header h4 {
+      font-weight: 700;
+      font-size: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-body {
+      padding: 40px;
+      background: white;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 12px 15px;
+      border: 2px solid #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-login {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      border: none;
+      padding: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+    }
+
+    .input-group-text {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px solid #e2e8f0;
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      color: #64748b;
+    }
+
+    .input-group .form-control {
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .input-group .form-control:focus {
+      border-left: none;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .form-check-input:checked {
+      background-color: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .alert-danger {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      border: none;
+      border-radius: 10px;
+      color: #991b1b;
+    }
+
+    .copyright-text {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem;
+      margin-top: 20px;
+    }
+
+    .copyright-text a {
+      color: #06b6d4;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+    <div class="container">
+
+      <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
+
+              <div class="card login-card mb-3">
+
+                <div class="login-header">
+                  <img src="assets/img/NC.jpeg" alt="Neocode">
+                  <h4 class="mb-0">Neocode Solutions</h4>
+                  <p class="mb-0 opacity-75">Sistema de Gestión</p>
+                </div>
+
+                <div class="login-body">
+
+                  <div id="alertError" class="alert alert-danger d-none" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <span id="errorMsg"></span>
+                  </div>
+
+                  <!-- Formulario de Login -->
+                  <form id="formLogin" class="row g-3">
+
+                    <div class="col-12">
+                      <label for="username" class="form-label">Usuario</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control" id="username" placeholder="Ingrese su usuario" required
+                          autofocus>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="password" class="form-label">Contraseña</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control" id="password" placeholder="Ingrese su contraseña"
+                          required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                          <i class="bi bi-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Recordar sesión</label>
+                      </div>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                      <button class="btn btn-primary btn-login w-100" type="submit" id="btnLogin">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión
+                      </button>
+                    </div>
+                  </form>
+
+                  <!-- Selección de Sucursal (para CEO) -->
+                  <div id="selectSucursalSection" class="d-none">
+                    <div class="text-center mb-4">
+                      <i class="bi bi-building text-primary" style="font-size: 3rem;"></i>
+                      <h5 class="mt-2">Seleccione Sucursal</h5>
+                      <p class="text-muted small" id="bienvenidaUsuario">Bienvenido</p>
+                    </div>
+
+                    <div class="mb-3">
+                      <select class="form-select form-select-lg" id="selectSucursal">
+                        <!-- Se llena dinámicamente -->
+                      </select>
+                    </div>
+
+                    <button class="btn btn-primary btn-login w-100" type="button" id="btnContinuar">
+                      <i class="bi bi-arrow-right me-2"></i> Continuar
+                    </button>
+
+                    <div class="text-center mt-3">
+                      <small class="text-muted">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Puede cambiar de sucursal desde el menú principal
+                      </small>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="credits text-muted">
+                &copy; 2024 Neocode Innovations. Todos los derechos reservados.
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+
+  <script>
+    'use strict';
+
+    // ── Slice 7: Login refactor — no token, cookie-based auth ──
+    let _userTemp = null;   // holds server user object after login
+    let _rememberMe = false;
+
+    // Error messages per HTTP status
+    const ERROR_MESSAGES = {
+      400: 'Datos de acceso incompletos.',
+      401: 'Usuario o contraseña incorrectos.',
+      403: 'Cuenta bloqueada o sin acceso. Contacte al administrador.',
+      423: 'Demasiados intentos fallidos. Intente de nuevo en unos minutos.',
+      429: 'Demasiadas solicitudes. Espere un momento.',
+      500: 'Error interno del servidor. Intente más tarde.',
+    };
+
+    function showError(msg) {
+      document.getElementById('errorMsg').textContent = msg;
+      document.getElementById('alertError').classList.remove('d-none');
+    }
+    function hideError() {
+      document.getElementById('alertError').classList.add('d-none');
+    }
+
+    // ── Toggle password visibility ─────────────────────────
+    document.getElementById('togglePassword').addEventListener('click', function () {
+      const pwd = document.getElementById('password');
+      const icon = this.querySelector('i');
+      const isText = pwd.type === 'text';
+      pwd.type = isText ? 'password' : 'text';
+      icon.classList.toggle('bi-eye', isText);
+      icon.classList.toggle('bi-eye-slash', !isText);
+    });
+
+    // ── Login submit ───────────────────────────────────────
+    document.getElementById('formLogin').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideError();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      _rememberMe = document.getElementById('rememberMe').checked;
+      const btn = document.getElementById('btnLogin');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Verificando...';
+
+      try {
+        // POST to /api/auth.php?action=login — credentials:include sends/receives Set-Cookie
+        const response = await fetch(`${API_BASE_URL}/auth.php?action=login`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.success) {
+          // ✓ Server set neocode_session cookie — do NOT store token
+          _userTemp = result.user;
+          const role = (result.user?.role || result.user?.rol || '').toLowerCase();
+
+          if (role === 'ceo' || role === 'admin') {
+            // CEO/admin: offer branch selection
+            await mostrarSeleccionSucursal(result.user);
+          } else {
+            // All other roles: branch already assigned server-side
+            completarLogin(result.user);
+          }
+
+        } else {
+          // Specific error by HTTP status
+          const msg = ERROR_MESSAGES[response.status]
+            || result.message
+            || 'Error al iniciar sesión. Intente de nuevo.';
+          showError(msg);
+        }
+
+      } catch (err) {
+        showError('Error de conexión con el servidor. Verifique su conexión a internet.');
+        console.error('[Login]', err);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión';
+      }
+    });
+
+    // ── CEO branch selection ───────────────────────────────
+    async function mostrarSeleccionSucursal(user) {
+      try {
+        // Cookie is already active — use credentials:include, no token header
+        const res = await fetch(`${API_BASE_URL}/branches.php`, {
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+        });
+        const result = await res.json().catch(() => ({ success: false }));
+
+        if (result.success && Array.isArray(result.data) && result.data.length > 0) {
+          const sel = document.getElementById('selectSucursal');
+          sel.innerHTML = result.data
+            .filter(b => b.is_active)
+            .map(b => `<option value="${b.id}" data-nombre="${b.name}">${b.name}${b.id === 1 ? ' (Principal)' : ''}</option>`)
+            .join('');
+
+          document.getElementById('formLogin').classList.add('d-none');
+          document.getElementById('selectSucursalSection').classList.remove('d-none');
+          document.getElementById('bienvenidaUsuario').textContent =
+            'Bienvenido, ' + (user.name || user.nombre || '');
+        } else {
+          completarLogin(user);
+        }
+      } catch (err) {
+        console.error('[Login branch]', err);
+        completarLogin(user);
+      }
+    }
+
+    // ── Branch continue button ─────────────────────────────
+    document.getElementById('btnContinuar').addEventListener('click', function () {
+      const sel = document.getElementById('selectSucursal');
+      const branchId = parseInt(sel.value);
+      const branchName = sel.options[sel.selectedIndex]?.dataset.nombre || '';
+      if (_userTemp) {
+        _userTemp.branch_id = branchId;
+        _userTemp.branch_name = branchName;
+      }
+      completarLogin(_userTemp);
+    });
+
+    // ── Complete login — no token ever stored ──────────────
+    function completarLogin(user) {
+      // Store UI state only — the real session lives in the HttpOnly cookie
+      // No neocode_token, no Authorization header, never.
+      Auth.setUser(user, _rememberMe);
+
+      // Remember username (NOT password)
+      if (_rememberMe) {
+        localStorage.setItem('neocode_remember_user', document.getElementById('username').value.trim());
+        localStorage.setItem('neocode_remember_check', 'true');
+      } else {
+        localStorage.removeItem('neocode_remember_user');
+        localStorage.removeItem('neocode_remember_check');
+      }
+
+      // Migration cleanup
+      ['neocode_token', 'auth_token', 'neocode_remember_pass'].forEach(k => localStorage.removeItem(k));
+
+      window.location.href = 'index.html';
+    }
+
+    // ── DOMContentLoaded ───────────────────────────────────
+    document.addEventListener('DOMContentLoaded', async function () {
+      // If local user data exists → validate cookie server-side before redirect
+      if (Auth.isLoggedIn()) {
+        const verified = await Auth.checkSession();
+        if (verified) {
+          window.location.href = 'index.html';
+          return;
+        }
+        // Cookie expired — clearUser already called by checkSession
+      }
+
+      // Pre-fill remembered username
+      const savedUser = localStorage.getItem('neocode_remember_user');
+      const savedCheck = localStorage.getItem('neocode_remember_check');
+      if (savedUser && savedCheck === 'true') {
+        document.getElementById('username').value = savedUser;
+        document.getElementById('rememberMe').checked = true;
+      }
+
+      // Migration cleanup
+      localStorage.removeItem('neocode_remember_pass');
+    });
+  </script>
+
+</body>
+
+</html>

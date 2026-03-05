@@ -1,0 +1,227 @@
+# ==========================================
+# NEOCODE SOLUTIONS - Apache Configuration (SEGURO)
+# ==========================================
+
+# Habilitar reescritura de URLs
+RewriteEngine On
+
+# Establecer directorio base para Sistemaneo
+RewriteBase /Sistemaneo/api/
+
+# Headers de Seguridad
+<IfModule mod_headers.c>
+    # CORS restringido - Solo dominios autorizados
+    # Nota: El control principal de CORS está en config.php
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always set Access-Control-Max-Age "3600"
+    
+    # Headers de seguridad adicionales
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Ocultar información del servidor
+    Header always unset X-Powered-By
+    Header always unset Server
+    
+    # No cachear respuestas sensibles de API
+    Header always set Cache-Control "no-store, no-cache, must-revalidate"
+    Header always set Pragma "no-cache"
+</IfModule>
+
+# Preflight OPTIONS - Dejar que PHP (config.php) los maneje
+# para que se apliquen los headers CORS dinámicos (Access-Control-Allow-Origin)
+# correctamente según el origen de cada petición
+# NOTA: NO interceptar OPTIONS aquí, config.php ya tiene toda la lógica CORS
+
+# Permitir acceso a archivos PHP existentes
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Rutas de la API - LOGIN
+RewriteRule ^login/?$ usuarios.php?action=login [L,QSA]
+RewriteRule ^logout/?$ usuarios.php?action=logout [L,QSA]
+
+# ── Slice 2: Inventory & Infrastructure (v2) ─────────────────
+
+# /api/products → products.php
+RewriteRule ^products/?$                             products.php [L,QSA]
+RewriteRule ^products/movements/?$                   products.php?action=movements [L,QSA]
+RewriteRule ^products/([0-9]+)/?$                    products.php?id=$1 [L,QSA]
+RewriteRule ^products/([0-9]+)/stock/?$              products.php?id=$1&action=stock [L,QSA]
+RewriteRule ^products/([0-9]+)/movements/?$          products.php?id=$1&action=movements [L,QSA]
+# Legacy alias
+RewriteRule ^productos/?$ products.php [L,QSA]
+RewriteRule ^productos/([0-9]+)/?$ products.php?id=$1 [L,QSA]
+
+# /api/branches → branches.php
+RewriteRule ^branches/?$                             branches.php [L,QSA]
+RewriteRule ^branches/([0-9]+)/?$                    branches.php?id=$1 [L,QSA]
+
+# /api/categories → categories.php
+RewriteRule ^categories/?$                           categories.php [L,QSA]
+RewriteRule ^categories/([0-9]+)/?$                  categories.php?id=$1 [L,QSA]
+
+# /api/providers → providers.php (table: suppliers)
+RewriteRule ^providers/?$                            providers.php [L,QSA]
+RewriteRule ^providers/([0-9]+)/?$                   providers.php?id=$1 [L,QSA]
+# Legacy alias
+RewriteRule ^proveedores/?$ providers.php [L,QSA]
+RewriteRule ^proveedores/([0-9]+)/?$ providers.php?id=$1 [L,QSA]
+
+
+# ── Slice 6: Print / Comprobantes ────────────────────────────
+
+RewriteRule ^print/sale/([0-9]+)/?$     print.php?type=sale&id=$1 [L,QSA]
+RewriteRule ^print/service/([0-9]+)/?$  print.php?type=service&id=$1 [L,QSA]
+RewriteRule ^print/quote/([0-9]+)/?$    print.php?type=quote&id=$1 [L,QSA]
+RewriteRule ^print/receipt/([0-9]+)/?$  print.php?type=receipt&id=$1 [L,QSA]
+
+# ── Slice 5: Business Intelligence & Reports ──────────────────
+
+# /api/dashboard
+RewriteRule ^dashboard/?$                           dashboard.php [L,QSA]
+RewriteRule ^dashboard/([a-z_]+)/?$                 dashboard.php?widget=$1 [L,QSA]
+
+# /api/reports
+RewriteRule ^reports/?$                             reports.php [L,QSA]
+RewriteRule ^reports/([a-z_]+)/?$                   reports.php?type=$1 [L,QSA]
+
+# ── Slice 4: Sales & Cash Management ─────────────────────────
+
+# /api/sales
+RewriteRule ^sales/?$                               sales.php [L,QSA]
+RewriteRule ^sales/([0-9]+)/?$                      sales.php?id=$1 [L,QSA]
+RewriteRule ^sales/([0-9]+)/pay/?$                  sales.php?id=$1&action=pay [L,QSA]
+RewriteRule ^sales/from_service/?$                  sales.php?action=from_service [L,QSA]
+# Legacy alias
+RewriteRule ^notas_venta/?$ sales.php [L,QSA]
+RewriteRule ^notas_venta/([0-9]+)/?$ sales.php?id=$1 [L,QSA]
+
+# /api/cash_management
+RewriteRule ^cash_management/?$                     cash_management.php [L,QSA]
+RewriteRule ^cash_management/shift/?$               cash_management.php [L,QSA]
+RewriteRule ^cash_management/shifts/?$              cash_management.php?action=shifts [L,QSA]
+RewriteRule ^cash_management/shift/([0-9]+)/?$      cash_management.php?id=$1 [L,QSA]
+RewriteRule ^cash_management/summary/?$             cash_management.php?action=summary [L,QSA]
+RewriteRule ^cash_management/transactions/?$        cash_management.php?action=transactions [L,QSA]
+# Legacy alias (caja.php compat)
+RewriteRule ^caja_v2/?$ cash_management.php [L,QSA]
+
+# ── Slice 3: Service Orders (Motor de Taller) ─────────────────
+
+# /api/service_orders
+RewriteRule ^service_orders/?$                       service_orders.php [L,QSA]
+RewriteRule ^service_orders/([0-9]+)/?$              service_orders.php?id=$1 [L,QSA]
+RewriteRule ^service_orders/([0-9]+)/status/?$       service_orders.php?id=$1&action=status [L,QSA]
+# Legacy alias (ordenes backward compat)
+RewriteRule ^ordenes/?$ service_orders.php [L,QSA]
+RewriteRule ^ordenes/([0-9]+)/?$ service_orders.php?id=$1 [L,QSA]
+
+# /api/service_items (parts & labor)
+RewriteRule ^service_items/?$                        service_items.php [L,QSA]
+RewriteRule ^service_items/([0-9]+)/?$               service_items.php?id=$1 [L,QSA]
+
+# /api/notas -> notas.php
+RewriteRule ^notas/?$ notas.php [L,QSA]
+RewriteRule ^notas/([0-9]+)/?$ notas.php?id=$1 [L,QSA]
+RewriteRule ^notas/([0-9]+)/detalle/?$ notas.php?id=$1&action=detalle [L,QSA]
+
+# /api/caja -> caja.php
+RewriteRule ^caja/?$ caja.php [L,QSA]
+RewriteRule ^caja/pendientes/?$ caja.php?action=pendientes [L,QSA]
+RewriteRule ^caja/pagadas/?$ caja.php?action=pagadas [L,QSA]
+RewriteRule ^caja/pagar/([0-9]+)/?$ caja.php?action=pagar&id=$1 [L,QSA]
+RewriteRule ^caja/cancelar/([0-9]+)/?$ caja.php?action=cancelar&id=$1 [L,QSA]
+RewriteRule ^caja/resumen-pagos/?$ caja.php?action=resumen-pagos [L,QSA]
+RewriteRule ^caja/abonos/?$ caja.php?action=abonos [L,QSA]
+RewriteRule ^caja/abonos/([0-9]+)/?$ caja.php?action=abonos&id=$1 [L,QSA]
+RewriteRule ^caja/([0-9]+)/?$ caja.php?id=$1 [L,QSA]
+RewriteRule ^pagos/?$ caja.php [L,QSA]
+RewriteRule ^abonos/?$ caja.php?action=abonos [L,QSA]
+
+# /api/proveedores -> proveedores.php
+RewriteRule ^proveedores/?$ proveedores.php [L,QSA]
+RewriteRule ^proveedores/([0-9]+)/?$ proveedores.php?id=$1 [L,QSA]
+
+# /api/salidas -> salidas.php
+RewriteRule ^salidas/?$ salidas.php [L,QSA]
+RewriteRule ^salidas/([0-9]+)/?$ salidas.php?id=$1 [L,QSA]
+
+# /api/usuarios → users.php (v2 — new schema) + legacy alias usuarios.php
+RewriteRule ^usuarios/?$                        users.php [L,QSA]
+RewriteRule ^usuarios/login/?$                  users.php?action=login [L,QSA]
+RewriteRule ^usuarios/logout/?$                 users.php?action=logout [L,QSA]
+RewriteRule ^usuarios/verify/?$                 users.php?action=verify [L,QSA]
+RewriteRule ^usuarios/sessions/?$               users.php?action=sessions [L,QSA]
+RewriteRule ^usuarios/sessions/([0-9]+)/?$      users.php?action=sessions&id=$1 [L,QSA]
+RewriteRule ^usuarios/unlock/([0-9]+)/?$        users.php?action=unlock&id=$1 [L,QSA]
+RewriteRule ^usuarios/change-password/?$        users.php?action=change-password [L,QSA]
+RewriteRule ^usuarios/([0-9]+)/?$               users.php?id=$1 [L,QSA]
+# Legacy short routes
+RewriteRule ^login/?$                           users.php?action=login [L,QSA]
+RewriteRule ^logout/?$                          users.php?action=logout [L,QSA]
+RewriteRule ^sessions/?$                        users.php?action=sessions [L,QSA]
+
+# /api/reportes -> reportes.php
+RewriteRule ^reportes/periodos/?$ reportes.php?action=periodos [L,QSA]
+RewriteRule ^reportes/financiero/?$ reportes.php?action=financiero [L,QSA]
+RewriteRule ^reportes/historial/?$ reportes.php?action=historial [L,QSA]
+RewriteRule ^reportes/historial/([0-9]+)/?$ reportes.php?action=historial&id=$1 [L,QSA]
+RewriteRule ^reportes/consolidado/?$ reportes.php?action=consolidado [L,QSA]
+RewriteRule ^reportes/ventas/?$ reportes.php?action=ventas [L,QSA]
+RewriteRule ^reportes/productos/?$ reportes.php?action=productos [L,QSA]
+RewriteRule ^reportes/clientes/?$ reportes.php?action=clientes [L,QSA]
+
+# /api/sucursales -> sucursales.php
+RewriteRule ^sucursales/?$ sucursales.php [L,QSA]
+RewriteRule ^sucursales/([0-9]+)/?$ sucursales.php?id=$1 [L,QSA]
+
+# /api/configuracion -> configuracion.php
+RewriteRule ^configuracion/?$ configuracion.php [L,QSA]
+RewriteRule ^configuracion/(.+)/?$ configuracion.php?key=$1 [L,QSA]
+
+# /api/licencia -> licencia.php
+RewriteRule ^licencia/?$ licencia.php [L,QSA]
+RewriteRule ^licencia/activar/?$ licencia.php?action=activar [L,QSA]
+RewriteRule ^licencia/verificar/?$ licencia.php?action=verificar [L,QSA]
+RewriteRule ^licencia/info/?$ licencia.php?action=info [L,QSA]
+RewriteRule ^licencia/([0-9]+)/?$ licencia.php?id=$1 [L,QSA]
+
+# Configuración de errores
+ErrorDocument 404 /api/error.php?code=404
+ErrorDocument 500 /api/error.php?code=500
+
+# Seguridad: No mostrar listado de directorios
+Options -Indexes
+
+# Seguridad: Ocultar archivos sensibles
+<FilesMatch "^\.htaccess$|^\.env$|^config\.php$|^middleware\.php$|clientes_import\.json$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloquear acceso directo a archivos de datos
+<FilesMatch "\.(log|txt|md|json|sql|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Limitar tamaño de peticiones (10MB)
+LimitRequestBody 10485760
+
+# Bloquear métodos HTTP peligrosos
+<LimitExcept GET POST PUT DELETE OPTIONS>
+    Order Allow,Deny
+    Deny from all
+</LimitExcept>
+
+# Prevenir listado de directorios
+Options -Indexes
+
+# Prevenir ejecución de scripts en uploads (si existiera)
+<FilesMatch "\.(php|phtml|php3|php4|php5|pl|py|jsp|asp|htm|html|shtml|sh|cgi)$">
+    # Solo permitir desde este directorio
+</FilesMatch>

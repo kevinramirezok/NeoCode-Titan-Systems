@@ -1,0 +1,840 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Reporte Consolidado - Sistema Neocode</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/NC.jpeg" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.bubble.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/style.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    .consolidado-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+      border-radius: 16px;
+      padding: 1.5rem;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+
+    .total-card {
+      border-radius: 16px;
+      padding: 1.5rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .total-card.ingresos {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .total-card.gastos {
+      background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    }
+
+    .total-card.utilidad {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    }
+
+    .total-card.utilidad.negativo {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    }
+
+    .total-card .valor {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .sucursal-panel {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .sucursal-panel .panel-header {
+      background: linear-gradient(90deg, #f8fafc, #e2e8f0);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sucursal-panel .panel-header.matriz {
+      background: linear-gradient(90deg, #1e3a5f, #374151);
+      color: white;
+    }
+
+    .sucursal-panel .panel-body {
+      padding: 1.5rem;
+    }
+
+    .stat-mini {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .stat-mini .valor {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .stat-mini .label {
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-transform: uppercase;
+    }
+
+    .comparativo-bar {
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e5e7eb;
+      position: relative;
+    }
+
+    .comparativo-bar .bar-fill {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+      transition: width 0.5s ease;
+    }
+
+    .restricted-message {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem auto;
+      max-width: 500px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      .sucursal-panel {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/NC.jpeg" alt="" style="max-height: 36px; border-radius: 8px;">
+        <span class="d-none d-lg-block">Neocode Solutions</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+
+    <!-- Widget de Fecha/Hora en Header -->
+    <div class="d-none d-md-flex align-items-center ms-4 text-dark">
+      <i class="bi bi-calendar3 me-2"></i>
+      <span id="headerDate" class="me-3">-</span>
+      <i class="bi bi-clock me-2"></i>
+      <span id="headerTime" class="fw-bold">--:--:--</span>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <!-- Indicador de Sucursal para CEO -->
+        <li class="nav-item me-3 d-none d-lg-block" id="sucursalIndicator" style="display: none !important;">
+          <a href="#"
+            class="d-flex align-items-center bg-primary text-white rounded-pill px-3 py-1 text-decoration-none">
+            <i class="bi bi-building me-2"></i>
+            <span id="sucursalNombre">Matriz</span>
+          </a>
+        </li>
+
+        <!-- Widget Clima Mini en Header -->
+        <li class="nav-item me-3 d-none d-lg-block">
+          <div class="d-flex align-items-center bg-light rounded-pill px-3 py-1">
+            <i class="bi bi-cloud-sun text-warning me-2" id="headerWeatherIcon"></i>
+            <span id="headerTemp">--°C</span>
+            <span class="text-muted ms-2 small" id="headerCity">Cargando...</span>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle" id="headerProfileImg">
+            <span class="d-none d-md-block dropdown-toggle ps-2" id="headerUserName">Usuario</span>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6 id="headerUserFullName">Usuario</h6>
+              <span id="headerUserRole">Rol</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>Mi cuenta</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#" onclick="cerrarSesion()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Cerrar sesión</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+    </nav>
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="index.html">
+          <i class="bi bi-grid"></i>
+          <span>Panel Principal</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="clientes.html">
+          <i class="bi bi-people-fill"></i>
+          <span>Clientes</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="proveedores.html">
+          <i class="bi bi-truck"></i>
+          <span>Proveedores</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="inventario.html">
+          <i class="bi bi-box-seam"></i>
+          <span>Inventario</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-venta.html">
+          <i class="bi bi-receipt"></i>
+          <span>Nota de Venta</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="nota-servicio.html">
+          <i class="bi bi-tools"></i>
+          <span>Nota de Servicio</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="cotizaciones.html">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+          <span>Cotizaciones</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="caja.html">
+          <i class="bi bi-cash-coin"></i>
+          <span>Caja</span>
+        </a>
+      </li>
+
+      <li class="nav-heading" id="navAdminHeading">Administración</li>
+
+      <li class="nav-item" id="navReportes">
+        <a class="nav-link collapsed" href="reportes.html">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Reportes Financieros</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSucursales">
+        <a class="nav-link collapsed" href="sucursales.html">
+          <i class="bi bi-building"></i>
+          <span>Sucursales</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navReporteConsolidado">
+        <a class="nav-link" href="reporte-consolidado.html">
+          <i class="bi bi-bar-chart-line"></i>
+          <span>Reporte Consolidado</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navUsuarios">
+        <a class="nav-link collapsed" href="usuarios.html">
+          <i class="bi bi-person-badge"></i>
+          <span>Usuarios</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navConfiguracion">
+        <a class="nav-link collapsed" href="configuracion.html">
+          <i class="bi bi-gear"></i>
+          <span>Configuración</span>
+        </a>
+      </li>
+
+      <li class="nav-item" id="navSesiones">
+        <a class="nav-link collapsed" href="sesiones.html">
+          <i class="bi bi-people"></i>
+          <span>Sesiones Activas</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+
+    <div class="pagetitle no-print">
+      <h1><i class="bi bi-bar-chart-line me-2"></i>Reporte Financiero Consolidado</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+          <li class="breadcrumb-item active">Reporte Consolidado</li>
+        </ol>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Mensaje de acceso restringido -->
+    <div id="accessDenied" class="restricted-message" style="display: none;">
+      <i class="bi bi-shield-lock" style="font-size: 4rem; color: #f59e0b;"></i>
+      <h3 class="mt-3 text-dark">Acceso Restringido</h3>
+      <p class="text-muted">Esta sección está disponible únicamente para usuarios con rol <strong>CEO</strong>.</p>
+      <a href="index.html" class="btn btn-primary mt-2">
+        <i class="bi bi-arrow-left me-2"></i>Volver al Panel Principal
+      </a>
+    </div>
+
+    <!-- Contenido principal -->
+    <section class="section" id="reportSection" style="display: none;">
+
+      <!-- Header con selector de período -->
+      <div class="consolidado-header no-print">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h4 class="mb-0"><i class="bi bi-buildings me-2"></i>Reporte Multi-Sucursal</h4>
+            <small class="opacity-75">Comparativo financiero de todas las sucursales</small>
+          </div>
+          <div class="col-md-6">
+            <div class="row g-2">
+              <div class="col-5">
+                <select class="form-select" id="selectMes">
+                  <option value="1">Enero</option>
+                  <option value="2">Febrero</option>
+                  <option value="3">Marzo</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Mayo</option>
+                  <option value="6">Junio</option>
+                  <option value="7">Julio</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>
+                </select>
+              </div>
+              <div class="col-4">
+                <select class="form-select" id="selectAnio">
+                  <!-- Se llena dinámicamente -->
+                </select>
+              </div>
+              <div class="col-3">
+                <button class="btn btn-light w-100" onclick="cargarReporte()">
+                  <i class="bi bi-search"></i> Ver
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Título del período -->
+      <div class="text-center mb-4">
+        <h2 class="text-primary" id="tituloPeriodo">
+          <i class="bi bi-calendar-month me-2"></i>Enero 2026
+        </h2>
+        <span class="badge bg-primary fs-6" id="badgeSucursales">0 sucursales</span>
+        <button class="btn btn-sm btn-outline-secondary ms-2 no-print" onclick="window.print()">
+          <i class="bi bi-printer me-1"></i>Imprimir
+        </button>
+      </div>
+
+      <!-- Cards de totales consolidados -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="total-card ingresos">
+            <i class="bi bi-arrow-up-circle" style="font-size: 2.5rem;"></i>
+            <p class="mb-0 mt-2 opacity-75">Total Ingresos (Todas)</p>
+            <p class="valor mb-0" id="totalIngresos">$0.00</p>
+            <small class="opacity-75"><span id="totalNotas">0</span> notas pagadas</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="total-card gastos">
+            <i class="bi bi-arrow-down-circle" style="font-size: 2.5rem;"></i>
+            <p class="mb-0 mt-2 opacity-75">Total Gastos (Todas)</p>
+            <p class="valor mb-0" id="totalGastos">$0.00</p>
+            <small class="opacity-75"><span id="totalSalidas">0</span> salidas registradas</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="total-card utilidad" id="cardUtilidad">
+            <i class="bi bi-trophy" style="font-size: 2.5rem;" id="iconUtilidad"></i>
+            <p class="mb-0 mt-2 opacity-75">Utilidad Neta Consolidada</p>
+            <p class="valor mb-0" id="utilidadNeta">$0.00</p>
+            <small class="opacity-75">Margen: <span id="margenUtilidad">0.00</span>%</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen comparativo -->
+      <div class="card mb-4">
+        <div class="card-header bg-white">
+          <h5 class="mb-0"><i class="bi bi-bar-chart me-2 text-primary"></i>Comparativo por Sucursal</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Sucursal</th>
+                  <th class="text-end text-success">Ingresos</th>
+                  <th class="text-end text-danger">Gastos</th>
+                  <th class="text-end text-info">Costo Prod.</th>
+                  <th class="text-end text-warning">Util. Bruta</th>
+                  <th class="text-end text-primary">Util. Neta</th>
+                  <th class="text-center">Margen</th>
+                  <th class="text-center">% del Total</th>
+                </tr>
+              </thead>
+              <tbody id="tablaComparativo">
+                <!-- Se llena dinámicamente -->
+              </tbody>
+              <tfoot class="table-dark">
+                <tr id="filaTotales">
+                  <!-- Se llena dinámicamente -->
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detalles por sucursal -->
+      <h4 class="mb-3"><i class="bi bi-list-columns-reverse me-2 text-primary"></i>Detalle por Sucursal</h4>
+      <div id="panelesSucursales">
+        <!-- Se llena dinámicamente -->
+      </div>
+
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>Neocode Innovations</span></strong>. Todos los derechos reservados
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.0/dist/apexcharts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.0/dist/umd/simple-datatables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tinymce@7.0.1/tinymce.min.js"></script>
+
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+
+  <script>
+    const API_URL = 'https://neocode.com.mx/Sistemaneo/api';
+    let usuarioActual = null;
+
+    const nombresMeses = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+    // getAuthHeaders viene de api.js (con proteccion anti-loop)
+
+    // fetchConAuth viene de api.js (con proteccion anti-loop)
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Verificar autenticación
+      usuarioActual = AUTH.getUser();
+      if (!usuarioActual) {
+        window.location.href = 'pages-login.html';
+        return;
+      }
+
+      // Verificar que sea CEO
+      if (usuarioActual.rol !== 'CEO') {
+        document.getElementById('accessDenied').style.display = 'block';
+        document.getElementById('reportSection').style.display = 'none';
+        AUTH.checkAdminMenus();
+        return;
+      }
+
+      // Mostrar sección
+      document.getElementById('accessDenied').style.display = 'none';
+      document.getElementById('reportSection').style.display = 'block';
+
+      // Actualizar header
+      AUTH.updateHeader();
+
+      // Inicializar selectores
+      await cargarPeriodos();
+
+      // Establecer mes actual
+      const hoy = new Date();
+      document.getElementById('selectMes').value = hoy.getMonth() + 1;
+
+      // Cargar reporte
+      await cargarReporte();
+    });
+
+    // Cargar períodos disponibles
+    async function cargarPeriodos() {
+      try {
+        const response = await fetchConAuth(`${API_URL}/reportes.php?action=periodos`);
+        if (!response) return;
+        const result = await response.json();
+
+        const selectAnio = document.getElementById('selectAnio');
+        const anioActual = new Date().getFullYear();
+
+        let anios = result.data && result.data.length > 0 ? result.data : [anioActual.toString()];
+
+        if (!anios.includes(anioActual.toString())) {
+          anios.unshift(anioActual.toString());
+        }
+
+        selectAnio.innerHTML = anios.map(a =>
+          `<option value="${a}" ${a == anioActual ? 'selected' : ''}>${a}</option>`
+        ).join('');
+
+      } catch (error) {
+        console.error('Error al cargar períodos:', error);
+        const selectAnio = document.getElementById('selectAnio');
+        const anioActual = new Date().getFullYear();
+        selectAnio.innerHTML = `<option value="${anioActual}">${anioActual}</option>`;
+      }
+    }
+
+    // Cargar reporte consolidado
+    async function cargarReporte() {
+      const mes = document.getElementById('selectMes').value;
+      const anio = document.getElementById('selectAnio').value;
+
+      try {
+        const response = await fetchConAuth(`${API_URL}/reportes.php?action=consolidado&mes=${mes}&anio=${anio}`);
+        if (!response) return;
+        const data = await response.json();
+
+        if (data.success) {
+          mostrarReporte(data);
+        } else {
+          alert('Error al cargar el reporte: ' + data.message);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        console.log('Conexión lenta');
+      }
+    }
+
+    // Mostrar reporte consolidado
+    function mostrarReporte(data) {
+      // Título
+      document.getElementById('tituloPeriodo').innerHTML =
+        `<i class="bi bi-calendar-month me-2"></i>${nombresMeses[data.mes]} ${data.anio}`;
+      document.getElementById('badgeSucursales').textContent =
+        `${data.totales_consolidados.total_sucursales} sucursales activas`;
+
+      const totales = data.totales_consolidados;
+
+      // Cards principales
+      document.getElementById('totalIngresos').textContent = formatMoney(totales.total_ingresos);
+      document.getElementById('totalNotas').textContent = totales.total_notas;
+      document.getElementById('totalGastos').textContent = formatMoney(totales.total_gastos);
+      document.getElementById('totalSalidas').textContent = totales.total_salidas;
+      document.getElementById('utilidadNeta').textContent = formatMoney(totales.utilidad_neta);
+      document.getElementById('margenUtilidad').textContent = totales.margen_utilidad;
+
+      // Estilo de utilidad
+      const cardUtilidad = document.getElementById('cardUtilidad');
+      const iconUtilidad = document.getElementById('iconUtilidad');
+      if (totales.utilidad_neta < 0) {
+        cardUtilidad.classList.add('negativo');
+        iconUtilidad.className = 'bi bi-emoji-frown';
+        iconUtilidad.style.fontSize = '2.5rem';
+      } else {
+        cardUtilidad.classList.remove('negativo');
+        iconUtilidad.className = 'bi bi-trophy';
+        iconUtilidad.style.fontSize = '2.5rem';
+      }
+
+      // Tabla comparativo
+      const tablaComparativo = document.getElementById('tablaComparativo');
+      tablaComparativo.innerHTML = data.sucursales.map(s => {
+        const porcentajeIngresos = totales.total_ingresos > 0
+          ? ((s.ingresos.total_ventas / totales.total_ingresos) * 100).toFixed(1)
+          : 0;
+        const utilidadColor = parseFloat(s.utilidades.utilidad_neta) >= 0 ? 'text-primary' : 'text-danger';
+        const margenColor = parseFloat(s.utilidades.margen_utilidad) >= 20 ? 'success' :
+          parseFloat(s.utilidades.margen_utilidad) >= 10 ? 'warning' :
+            parseFloat(s.utilidades.margen_utilidad) >= 0 ? 'secondary' : 'danger';
+
+        return `
+          <tr>
+            <td>
+              <strong>${s.sucursal.nombre}</strong>
+              ${s.sucursal.id_sucursal === 1 ? '<span class="badge bg-warning text-dark ms-2">Principal</span>' : ''}
+            </td>
+            <td class="text-end text-success fw-bold">${formatMoney(s.ingresos.total_ventas)}</td>
+            <td class="text-end text-danger">${formatMoney(s.gastos.total_gastos)}</td>
+            <td class="text-end text-info">${formatMoney(s.costos.costo_productos_vendidos)}</td>
+            <td class="text-end text-warning">${formatMoney(s.utilidades.utilidad_bruta)}</td>
+            <td class="text-end ${utilidadColor} fw-bold">${formatMoney(s.utilidades.utilidad_neta)}</td>
+            <td class="text-center">
+              <span class="badge bg-${margenColor}">${s.utilidades.margen_utilidad}%</span>
+            </td>
+            <td class="text-center">
+              <div class="comparativo-bar">
+                <div class="bar-fill bg-primary" style="width: ${porcentajeIngresos}%">
+                  ${porcentajeIngresos}%
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Fila de totales
+      document.getElementById('filaTotales').innerHTML = `
+        <td><strong><i class="bi bi-buildings me-2"></i>TOTALES CONSOLIDADOS</strong></td>
+        <td class="text-end text-success fw-bold">${formatMoney(totales.total_ingresos)}</td>
+        <td class="text-end text-danger">${formatMoney(totales.total_gastos)}</td>
+        <td class="text-end text-info">${formatMoney(totales.total_costos)}</td>
+        <td class="text-end text-warning fw-bold">${formatMoney(totales.utilidad_bruta)}</td>
+        <td class="text-end ${totales.utilidad_neta >= 0 ? 'text-success' : 'text-danger'} fw-bold">${formatMoney(totales.utilidad_neta)}</td>
+        <td class="text-center">
+          <span class="badge bg-primary">${totales.margen_utilidad}%</span>
+        </td>
+        <td class="text-center">100%</td>
+      `;
+
+      // Paneles de detalle por sucursal
+      const paneles = document.getElementById('panelesSucursales');
+      paneles.innerHTML = data.sucursales.map(s => {
+        const esMatriz = s.sucursal.id_sucursal === 1;
+        return `
+          <div class="sucursal-panel">
+            <div class="panel-header ${esMatriz ? 'matriz' : ''}">
+              <div>
+                <h5 class="mb-0">
+                  <i class="bi bi-${esMatriz ? 'building-fill' : 'shop'} me-2"></i>
+                  ${s.sucursal.nombre}
+                  ${esMatriz ? '<span class="badge bg-warning text-dark ms-2">Principal</span>' : ''}
+                </h5>
+                <small class="${esMatriz ? 'text-white-50' : 'text-muted'}">${s.sucursal.direccion || 'Sin dirección'}</small>
+              </div>
+              <div class="text-end">
+                <span class="badge ${parseFloat(s.utilidades.utilidad_neta) >= 0 ? 'bg-success' : 'bg-danger'} fs-6">
+                  ${formatMoney(s.utilidades.utilidad_neta)}
+                </span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="row g-3">
+                <!-- Ingresos -->
+                <div class="col-md-3">
+                  <div class="stat-mini">
+                    <p class="label mb-1">Ingresos</p>
+                    <p class="valor text-success mb-0">${formatMoney(s.ingresos.total_ventas)}</p>
+                    <small class="text-muted">${s.ingresos.cantidad_notas} notas</small>
+                  </div>
+                </div>
+                <!-- Gastos -->
+                <div class="col-md-3">
+                  <div class="stat-mini">
+                    <p class="label mb-1">Gastos</p>
+                    <p class="valor text-danger mb-0">${formatMoney(s.gastos.total_gastos)}</p>
+                    <small class="text-muted">${s.gastos.cantidad_salidas} salidas</small>
+                  </div>
+                </div>
+                <!-- Costo Productos -->
+                <div class="col-md-3">
+                  <div class="stat-mini">
+                    <p class="label mb-1">Costo Productos</p>
+                    <p class="valor text-info mb-0">${formatMoney(s.costos.costo_productos_vendidos)}</p>
+                    <small class="text-muted">${s.detalle_ventas.cantidad_productos} productos</small>
+                  </div>
+                </div>
+                <!-- Margen -->
+                <div class="col-md-3">
+                  <div class="stat-mini">
+                    <p class="label mb-1">Margen Utilidad</p>
+                    <p class="valor text-primary mb-0">${s.utilidades.margen_utilidad}%</p>
+                    <small class="text-muted">${s.detalle_ventas.cantidad_servicios} servicios</small>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Detalle de pagos -->
+              <div class="row mt-3 pt-3 border-top">
+                <div class="col-md-6">
+                  <h6 class="text-muted mb-2"><i class="bi bi-wallet2 me-1"></i>Ingresos por método</h6>
+                  <div class="d-flex gap-3 flex-wrap">
+                    <span class="badge bg-success-subtle text-success">
+                      <i class="bi bi-cash me-1"></i>Efectivo: ${formatMoney(s.ingresos.por_metodo.efectivo)}
+                    </span>
+                    <span class="badge bg-primary-subtle text-primary">
+                      <i class="bi bi-bank me-1"></i>Transferencia: ${formatMoney(s.ingresos.por_metodo.transferencia)}
+                    </span>
+                    <span class="badge bg-info-subtle text-info">
+                      <i class="bi bi-credit-card me-1"></i>Tarjeta: ${formatMoney(s.ingresos.por_metodo.tarjeta)}
+                    </span>
+                    <span class="badge bg-secondary-subtle text-secondary">
+                      <i class="bi bi-clock me-1"></i>Crédito: ${formatMoney(s.ingresos.por_metodo.credito)}
+                    </span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <h6 class="text-muted mb-2"><i class="bi bi-arrow-down-circle me-1"></i>Gastos por método</h6>
+                  <div class="d-flex gap-3 flex-wrap">
+                    <span class="badge bg-danger-subtle text-danger">
+                      <i class="bi bi-cash me-1"></i>Efectivo: ${formatMoney(s.gastos.por_metodo.efectivo)}
+                    </span>
+                    <span class="badge bg-warning-subtle text-warning">
+                      <i class="bi bi-bank me-1"></i>Transferencia: ${formatMoney(s.gastos.por_metodo.transferencia)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Formatear dinero
+    function formatMoney(amount) {
+      return '$' + parseFloat(amount || 0).toLocaleString('es-MX', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+  </script>
+
+  <!-- Script de Fecha/Hora/Clima -->
+  <script>
+    function actualizarReloj() {
+      const now = new Date();
+      const hora = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const fechaCorta = now.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+      const headerTime = document.getElementById('headerTime');
+      const headerDate = document.getElementById('headerDate');
+      if (headerTime) headerTime.textContent = hora;
+      if (headerDate) headerDate.textContent = fechaCorta;
+    }
+    async function cargarClima() {
+      try {
+        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=20.6597&longitude=-103.3496&current=temperature_2m,weather_code&timezone=auto');
+        const data = await response.json();
+        if (data.current) {
+          const temp = Math.round(data.current.temperature_2m);
+          const weatherCode = data.current.weather_code;
+          const hour = new Date().getHours();
+          const isNight = hour >= 19 || hour < 7;
+          document.getElementById('headerTemp').textContent = `${temp}°C`;
+          document.getElementById('headerCity').textContent = 'Guadalajara';
+          const iconClass = getWeatherIcon(weatherCode, isNight);
+          document.getElementById('headerWeatherIcon').className = `bi ${iconClass} text-warning me-2`;
+        }
+      } catch (error) { console.log('Error clima:', error); }
+    }
+    function getWeatherIcon(code, isNight) {
+      if (code === 0) return isNight ? 'bi-moon-stars' : 'bi-sun';
+      if (code <= 3) return isNight ? 'bi-cloud-moon' : 'bi-cloud-sun';
+      if (code <= 49) return 'bi-cloud';
+      if (code <= 69) return 'bi-cloud-rain';
+      if (code <= 79) return 'bi-cloud-snow';
+      if (code <= 99) return 'bi-cloud-lightning-rain';
+      return 'bi-cloud';
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+    cargarClima();
+    setInterval(cargarClima, 600000);
+  </script>
+
+</body>
+
+</html>
